@@ -11,6 +11,7 @@ param(
 )
 $script:UGPin='75071aa134616c3d65ad315e0cf2810bf34b191b'
 $script:UGKitRoot=$PSScriptRoot
+. (Join-Path $PSScriptRoot 'rtx/Media.ps1')
 $script:UGDualSourceRoot=Join-Path $PSScriptRoot 'experimental/dual-gpu'
 $script:UGKnownIds=@('220410de','220310de','248710de','250410de','248410de','24c910de','220a10de','248210de','221610de')
 $script:UGCandidateSubsystems=@{'2482'='50521462';'2216'='20007377'}
@@ -18,11 +19,71 @@ $script:UGCandidateSubsystems=@{'2482'='50521462';'2216'='20007377'}
 function New-UGCheck($Name,$Status,$Detail,$RequiredFor=@('Probe','Build','StageUnlock')) {
     [pscustomobject]@{Name=$Name;Status=$Status;Detail=$Detail;RequiredFor=@($RequiredFor)}
 }
+function Get-UGUsbBlockReason($Partition,$Disk,$Volume,$SystemDrive) {
+    $letter = [string]$Partition.DriveLetter
+    if (($letter + ':') -eq $SystemDrive -or $Partition.IsSystem -or $Partition.IsBoot -or $Disk.IsSystem -or $Disk.IsBoot) {
+        return 'Windows system or boot storage is protected.'
+    }
+    if ($letter -notmatch '^[D-Zd-z]$') { return 'The data volume must have a drive letter from D through Z.' }
+    if ([string]$Disk.BusType -ne 'USB') { return 'Windows does not identify this disk as USB.' }
+    if (!$Volume.FileSystem) { return 'Windows could not verify the volume file system.' }
+    if ([string]$Volume.FileSystem -ne 'FAT32') { return 'The volume requires an existing FAT32 file system.' }
+}
 function Test-UGUsb($Partition,$Disk,$Volume,$SystemDrive) {
-    $letter=[string]$Partition.DriveLetter
-    return ($letter -match '^[D-Zd-z]$' -and ($letter+':') -ne $SystemDrive -and
-        [string]$Disk.BusType -eq 'USB' -and [string]$Volume.FileSystem -eq 'FAT32' -and
-        -not $Partition.IsSystem -and -not $Partition.IsBoot -and -not $Disk.IsBoot -and -not $Disk.IsSystem)
+    return -not (Get-UGUsbBlockReason $Partition $Disk $Volume $SystemDrive)
+}
+function Get-UGUsbSelection([string]$Drive) {
+    $accepted = @()
+    $reasons = @()
+    $found = $false
+    try {
+        $partitions = @(Get-Partition -ErrorAction Stop | Where-Object DriveLetter)
+    } catch {
+        throw 'Windows could not enumerate the volumes. USB identity is unverified.'
+    }
+    foreach ($part in $partitions) {
+        $letter = ([string]$part.DriveLetter).ToUpperInvariant()
+        if ($Drive -and $letter -ne $Drive) { continue }
+        $found = $true
+        try {
+            $disk = Get-Disk -Number $part.DiskNumber -ErrorAction Stop
+            if ([string]$disk.BusType -ne 'USB' -and !$Drive) { continue }
+        } catch {
+            if ($Drive) { throw "${letter}: Windows could not read its physical disk or volume details." }
+            $reasons += "${letter}: Windows could not read its physical disk or volume details."
+            continue
+        }
+        try {
+            $target = Get-RtxUsbTargetInfo $letter
+            if ($target.DiskNumber -ne $part.DiskNumber) { throw 'The selected USB volume changed. Select it again.' }
+            $accepted += $target
+        } catch {
+            $reason = switch -Wildcard ($_.Exception.Message) {
+                'The selected USB contains Setup.*' { 'The disk containing Setup is protected.' }
+                '*separate physical disks*' { 'Windows could not verify separation from the disk containing Setup.' }
+                'The selected USB volume changed.*' { 'The selected volume changed during inspection.' }
+                'Use an existing FAT32 USB*' {
+                    # Eligibility always comes from the shared target check. These reads explain its refusal.
+                    $volume = $null
+                    try { $volume = Get-Volume -DriveLetter $letter -ErrorAction Stop } catch { }
+                    $detail = Get-UGUsbBlockReason $part $disk $volume $env:SystemDrive
+                    if ($detail) { $detail } else { 'Windows could not verify FAT32 USB data-volume eligibility.' }
+                }
+                default { 'Windows could not verify the volume and its physical disk.' }
+            }
+            if ($Drive) { throw "${letter}: $reason" }
+            $reasons += "${letter}: $reason"
+        }
+    }
+    if ($accepted.Count -eq 1) { return $accepted[0] }
+    if ($accepted.Count -gt 1) {
+        $volumes = @($accepted | ForEach-Object { Format-RtxUsbTargetInfo $_ })
+        throw ('Multiple eligible USB volumes. Select one with -Drive X. ' + ($volumes -join ' | '))
+    }
+    if ($Drive -and !$found) { throw ("${Drive}: Windows did not report a mounted volume with this drive letter.") }
+    $message = 'No eligible FAT32 USB data volume was found.'
+    if ($reasons.Count) { $message += ' ' + ($reasons -join ' ') }
+    throw $message
 }
 function Get-UGRepositoryCheck([string]$Path) {
     try {
@@ -354,18 +415,9 @@ function Get-UGReadiness($Options) {
     $checks.Add((New-UGCheck 'MSVC build tools' $(if($config.VcVars){'PASS'}else{'BLOCKED'}) $(if($config.VcVars){$config.VcVars}else{'Install MSVC C++ Build Tools + Windows SDK, or provide -VcVars.'}) @('Build','StageUnlock')))
     $checks.Add((Get-UGAssetCheck $config.Repo $config.Assets))
     try {
-        $candidates=@()
-        foreach($part in @(Get-Partition -ErrorAction Stop | Where-Object DriveLetter)){
-            if($Options.Drive -and [string]$part.DriveLetter -ne $Options.Drive){continue}
-            try {
-                $disk=Get-Disk -Number $part.DiskNumber -ErrorAction Stop
-                if([string]$disk.BusType -ne 'USB'){continue}
-                $vol=Get-Volume -DriveLetter $part.DriveLetter -ErrorAction Stop
-                if(Test-UGUsb $part $disk $vol $env:SystemDrive){$candidates+=([string]$part.DriveLetter).ToUpperInvariant()}
-            } catch {if($Options.Drive){throw}}
-        }
-        if($candidates.Count -ne 1){throw 'Select exactly one existing FAT32 USB using -Drive X. System/boot disks are refused.'}
-        $config.Drive=$candidates[0];$checks.Add((New-UGCheck 'USB' 'PASS' ($config.Drive+': is a FAT32 USB data volume.')))
+        $selected = Get-UGUsbSelection $Options.Drive
+        $config.Drive = $selected.Letter
+        $checks.Add((New-UGCheck 'USB' 'PASS' (Format-RtxUsbTargetInfo $selected)))
     } catch {$checks.Add((New-UGCheck 'USB' 'BLOCKED' $_.Exception.Message))}
     $pairMode=$config.Workflow -eq 'pair' -or $config.TargetCount -eq 2
     $evidence=Get-UGCaptureEvidence $config.Drive -ExpectedTargets $config.TargetCount -PairMode:$pairMode
@@ -401,6 +453,7 @@ function Invoke-UGPipeline($Config,[string]$SelectedAction) {
         }
     }
     $entry=Get-UGPipelineEntry $Config
+    $null=Get-RtxUsbRoot $Config.Drive
     & $entry @options | Out-Host
     if(!$? -or $LASTEXITCODE -ne 0){throw 'Upstream preparation refused or failed; read its message. No later step was attempted.'}
 }

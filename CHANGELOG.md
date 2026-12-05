@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased Windows operator update
+
+- Fix startup in Windows PowerShell 5.1 when the operator opens the script with `-File` and uses its default work folder.
+- The RTX node check reports the number of detected cards. When a target USB is selected, the check also shows its drive letter, Windows disk number, filesystem and available capacity information. A blocked check lists the reasons together.
+- Both PowerShell entry points guard the disk that holds the running kit, including its other partitions. Media writes stop when Windows cannot distinguish the service disk from the target.
+
 ## 0.3.0 — 2026-11-04 (test build)
 
 - Add an experimental RTX 30 and RTX 40 route using pinned `nv-uefi-unlocker` source with separate read-only and transaction builds.

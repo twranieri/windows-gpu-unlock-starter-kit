@@ -4,13 +4,17 @@
 param(
     [ValidateSet('Check','Build','Probe','StageUnlock')][string]$Action='Check',
     [ValidatePattern('^[D-Zd-z]$')][string]$Drive,
-    [string]$WorkDirectory=(Join-Path $PSScriptRoot '.local/rtx'),
+    [string]$WorkDirectory,
     [string]$Cargo='cargo',
     [string]$Inputs,
     [switch]$Execute
 )
 
 $ErrorActionPreference='Stop'
+# Windows PowerShell 5.1 can bind -File parameters before setting PSScriptRoot.
+if (!$PSBoundParameters.ContainsKey('WorkDirectory')) {
+    $WorkDirectory = Join-Path $PSScriptRoot '.local/rtx'
+}
 . (Join-Path $PSScriptRoot 'rtx/Inventory.ps1')
 . (Join-Path $PSScriptRoot 'rtx/Build.ps1')
 . (Join-Path $PSScriptRoot 'rtx/Media.ps1')
@@ -42,14 +46,28 @@ function Invoke-RtxKit([string]$KitRoot,[string]$SelectedAction,[string]$Letter,
                        [string]$CargoExe,[string]$InputCache,[bool]$DoExecute) {
     $ErrorActionPreference='Stop'
     $targets=@(Get-RtxInventory)
+    Write-Host ("NVIDIA cards detected on this node: {0}" -f $targets.Count)
     $targets | Select-Object Label,Bdf,Device,Subsystem,MemoryMiB,Family | Format-Table -AutoSize | Out-Host
     $workPath=[IO.Path]::GetFullPath($Work)
     $package=Join-Path $workPath 'package'
     if($SelectedAction -ceq 'Check') {
-        $problems=@(Get-RtxBootProblems)
-        if($problems.Count){$problems | ForEach-Object {Write-Host ('Boot prerequisite: '+$_)}}
-        else{Write-Host 'Windows boot prerequisites passed. CSM and GPU initialization still need a native UEFI probe.'}
-        Write-Host 'Detected cards can use the experimental source build. Hardware results depend on the exact card and platform.'
+        $problems = @(Get-RtxBootProblems)
+        if ($Letter) {
+            try {
+                $usb = Get-RtxUsbTargetInfo $Letter
+                Write-Host ('Selected USB: ' + (Format-RtxUsbTargetInfo $usb))
+            } catch {
+                $problems += ("USB {0}: {1}" -f $Letter.ToUpperInvariant(), $_.Exception.Message)
+            }
+        } else {
+            Write-Host 'USB target: none selected. Only the Windows node was checked.'
+        }
+        if ($problems.Count) {
+            Write-Host 'Node check blocked'
+            foreach ($problem in $problems) { Write-Host ('  - ' + $problem) }
+        } else {
+            Write-Host 'Windows prerequisites passed. Physical card behavior still requires separate verification.'
+        }
         return
     }
     if(!$DoExecute) {
