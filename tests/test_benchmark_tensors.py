@@ -134,15 +134,23 @@ class TensorBenchmarkTests(unittest.TestCase):
                 with self.assertRaisesRegex(B.BenchmarkError, "missing"):
                     B.gpu_snapshot("0000:03:00.0")
 
-    def test_three_gpus_and_duplicate_physical_identities_are_rejected(self):
+    def test_duplicate_physical_identities_are_rejected(self):
         second = gpu(**{"pci.bus_id": "00000000:02:00.0", "uuid": "GPU-22222222-2222-4222-8222-222222222222"})
         third = gpu(**{"pci.bus_id": "00000000:03:00.0", "uuid": "GPU-33333333-3333-4333-8333-333333333333"})
-        for rows in ([gpu(), second, third], [gpu(), gpu()], [gpu(), dict(second, uuid=gpu()["uuid"])],
+        for rows in ([gpu(), gpu()], [gpu(), dict(second, uuid=gpu()["uuid"])],
                      [gpu(), dict(second, **{"pci.bus_id": gpu()["pci.bus_id"]})]):
             output = "\n".join(",".join(row[key] for key in B.GPU_FIELDS) for row in rows)
             with self.subTest(rows=rows), patch.object(B.subprocess, "run", return_value=SimpleNamespace(stdout=output)):
                 with self.assertRaises(B.BenchmarkError):
                     B.gpu_snapshot("0000:01:00.0")
+
+    def test_sixteen_card_array_selects_exact_bdf_and_uuid(self):
+        rows = [gpu(**{"pci.bus_id": f"00000000:{i:02x}:00.0", "uuid": f"GPU-{i:08x}-1111-4111-8111-111111111111"}) for i in range(1,17)]
+        output = "\n".join(",".join(row[key] for key in B.GPU_FIELDS) for row in rows)
+        with patch.object(B.subprocess, "run", return_value=SimpleNamespace(stdout=output)):
+            self.assertEqual(B.gpu_snapshot("0000:10:00.0"), rows[15])
+        with patch.object(B.subprocess, "run", return_value=SimpleNamespace(stdout=output+"\n"+output)), self.assertRaises(B.BenchmarkError):
+            B.gpu_snapshot("0000:10:00.0")
 
     def test_torch_reversed_order_binds_identical_models_by_uuid_only(self):
         first = copy.deepcopy(fake_torch().props)

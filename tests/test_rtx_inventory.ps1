@@ -66,8 +66,8 @@ foreach ($case in @(@('2206',10240), @('2216',10240), @('220a',12288), @('2504',
     Assert-Inventory ($card.Family -ceq 'ga102' -and $card.MemoryMiB -eq $memory) "Wrong VRAM or family for device $device."
 }
 
-Assert-Refused @() @() 'exactly one or two'
-Assert-Refused @($gaRow,$adRow,$gaRow) @($ga,$ad,$gaTwin) 'exactly one or two'
+Assert-Refused @() @() 'one and sixteen'
+Assert-Refused @($gaRow,$adRow,$gaRow) @($ga,$ad,$gaTwin) 'duplicate PCI address'
 Assert-Refused @($gaRow,$gaRow.Replace('00000000:2B','0000:2b')) @($ga,$gaTwin) 'duplicate PCI address'
 Assert-Refused @($gaRow,$adRow) @($ga,$ga) 'duplicate NVIDIA PCI instance'
 Assert-Refused @($gaRow,$adRow) @($ga,$gaTwin) 'device/subsystem identities'
@@ -86,4 +86,9 @@ foreach ($badRow in @($gaRow.Replace('220410DE','22041002'), $gaRow.Replace('245
 }
 Assert-Refused @($gaRow.Replace('147D10DE','00000000')) @(New-DisplayRow '2204' '00000000' 'one') 'invalid subsystem'
 
+$arrayRows=@(foreach($bus in 1..16){'0000:{0:x2}:00.0, 0x220410DE, 0x147D10DE, 24576' -f $bus})
+$arrayWindows=@(foreach($bus in 1..16){New-DisplayRow '2204' '147D10DE' "array-$bus"})
+$array=@(ConvertTo-RtxInventory -NvidiaRows $arrayRows -WindowsRows $arrayWindows -Catalog $catalog)
+Assert-Inventory ($array.Count -eq 16 -and @($array.Bdf | Select-Object -Unique).Count -eq 16) 'Sixteen-card array lost a physical card.'
+Assert-Refused ($arrayRows+@('0000:11:00.0, 0x220410DE, 0x147D10DE, 24576')) ($arrayWindows+@(New-DisplayRow '2204' '147D10DE' 'overflow')) 'one and sixteen'
 Write-Output "PASS $script:Checks RTX inventory checks with synthetic Windows and NVIDIA rows."

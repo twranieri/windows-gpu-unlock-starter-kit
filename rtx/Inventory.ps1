@@ -34,8 +34,8 @@ function ConvertTo-RtxInventory {
         [Parameter(Mandatory)][hashtable]$Catalog
     )
 
-    if ($NvidiaRows.Count -lt 1 -or $NvidiaRows.Count -gt 2) {
-        throw 'NVIDIA must report exactly one or two physical GPUs.'
+    if ($NvidiaRows.Count -lt 1 -or $NvidiaRows.Count -gt 16) {
+        throw 'NVIDIA must report between one and sixteen physical GPUs.'
     }
 
     $windowsPattern = [regex]'(?i)\APCI\\VEN_10DE&DEV_(?<device>[0-9a-f]{4})&SUBSYS_(?<subsystem>[0-9a-f]{8})(?:&REV_[0-9a-f]{2})?\\[^\\\s]+\z'

@@ -1,14 +1,16 @@
 # Windows GPU Unlock Starter Kit
 
-**v0.3.0 experimental prerelease** adds a Windows USB unlock workflow for one or two GeForce RTX 30- or RTX 40-series GPUs, including mixed pairs. The kit builds the bootloader and firmware assets on your PC and includes before/after tensor benchmarks for each card.
+**v0.4.0 universal experimental build** supports the complete 73-ID RTX 30/40 catalog, 1–16 cards per node, mixed GPU arrays, and multi-node workflows. `Unlock.ps1` keeps the original Check → Build → Probe → StageUnlock sequence. The built kit includes verified loaders and the asset tool; firmware is generated locally.
 
-[Download the v0.3.0 kit](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.3.0/gpu-unlock-starter-kit-v0.3.0.zip) · [SHA-256](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.3.0/gpu-unlock-starter-kit-v0.3.0.zip.sha256) · [GitHub release](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/tag/v0.3.0)
+Start with the [simple universal setup](docs/UNIVERSAL-QUICKSTART.md). [Published unlock evidence for all catalog entries](docs/UNLOCK-EVIDENCE.md) · [Machine-readable evidence](unlock-evidence.json) · [Fleet configuration example](fleet.example.json).
 
-[Setup](#set-up-v030) · [GPU compatibility](#gpu-compatibility) · [Benchmarks and results](#measure-each-physical-card) · [Recovery and driver updates](#recovery-and-driver-updates) · [Validation and source](#validation-and-source)
+[Download the v0.4.0 built kit](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.4.0/gpu-unlock-universal-v0.4.0-built.zip) · [Source ZIP](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.4.0/gpu-unlock-universal-v0.4.0-source.zip) · [Checksums](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.4.0/SHA256SUMS.txt) · [Full setup instructions](docs/UNIVERSAL-QUICKSTART.md) · [Experimental release](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/tag/v0.4.0)
+
+[Setup](docs/UNIVERSAL-QUICKSTART.md) · [GPU compatibility](#gpu-compatibility) · [Benchmarks and results](#measure-each-physical-card) · [Recovery and driver updates](#recovery-and-driver-updates) · [Validation and source](#validation-and-source)
 
 ## GPU compatibility
 
-The v0.3.0 `RTX.ps1` workflow accepts **48 RTX 30-branded PCI device IDs** and **25 RTX 40 IDs** from the pinned NVIDIA driver table. This includes the RTX 3080 **10 GB**, **10 GB LHR** and **12 GB**, plus desktop and laptop entries. The loader reads each card's live memory layout. The Ada-based RTX 3050 A Laptop uses the Ada firmware path. Both cards in a two-GPU setup must match the inventory and probe.
+The v0.4.0 `RTX.ps1` workflow accepts **48 RTX 30-branded PCI device IDs** and **25 RTX 40 IDs** from the pinned NVIDIA driver table. This includes the RTX 3080 **10 GB**, **10 GB LHR** and **12 GB**, plus desktop and laptop entries. The loader reads each card's live memory layout. The Ada-based RTX 3050 A Laptop uses the Ada firmware path. Every card in an array must match the inventory and probe.
 
 These are **candidates for physical testing**. Physical results depend on the exact card, VBIOS, power state, UEFI graphics initialization, motherboard and display ownership. [Upstream hardware reports](https://github.com/physicsdolphin/nv-uefi-unlocker/blob/37327d53dfae1f475638cdb8897b56d3edd4eb20/docs/compatibility.en.md) · [RTX 30 catalog](rtx30-pci.json) · [RTX 40 catalog](rtx40-pci.json)
 
@@ -70,7 +72,7 @@ All IDs below use NVIDIA vendor ID `10de`. Some laptop IDs cover more than one m
 
 </details>
 
-## Set up v0.3.0
+## Set up the direct RTX workflow
 
 Use x64 Windows with native UEFI, CSM off, Secure Boot off, a GPT Windows boot disk, BitLocker fully decrypted and off on the Windows volume, and Windows Fast Startup off. Save any recovery key before changing firmware settings. Use **one dedicated, backed-up FAT32 USB drive** and a keyboard. An 8 GB drive is ample.
 
@@ -119,7 +121,7 @@ $tensorPython = 'C:\Path\To\TorchEnvironment\python.exe'
 & $tensorPython .\compare-tensors.py --before .\stock-card-a.json --after .\unlocked-card-a.json --output .\comparison-card-a.json
 ```
 
-Replace the example address. With two GPUs, `--gpu` is required. Run cards sequentially with separate filenames; results bind UUID and BDF, including identical models. The benchmark uses 4096-square matrices, three trials and 30 timed samples per mode, checking every output element for its all-ones input. It measures FP32, FP16, BF16 and TF32; it is not an application speed guarantee.
+Replace the example address. With multiple GPUs, `--gpu` is required. Run cards sequentially with separate filenames; results bind UUID and BDF, including identical models. The benchmark uses 4096-square matrices, three trials and 30 timed samples per mode, checking every output element for its all-ones input. It measures FP32, FP16, BF16 and TF32; it is not an application speed guarantee.
 
 ### Historical RTX 3090 result
 
@@ -136,19 +138,19 @@ These are synthetic matrix-throughput measurements from one system and one drive
 
 ## Recovery and driver updates
 
-If a USB boot hangs or the unlock fails, fully power off, remove the USB, and boot **Windows Boot Manager** directly. Check the fresh log for each card's result. The engine handles each card separately, so a two-card session can succeed on one and fail on the other. [Recovery and verification details](docs/RTX30-40.md#4-stage-and-confirm-the-unlock)
+If a USB boot hangs or the unlock fails, fully power off, remove the USB, and boot **Windows Boot Manager** directly. Check the fresh log for each card's result. The engine handles each card separately, so an array session can succeed on some cards and fail on others. [Recovery and verification details](docs/RTX30-40.md#4-stage-and-confirm-the-unlock)
 
 A driver update changes the comparison conditions. Collect a new stock baseline and verify the new unlocked session on that driver before comparing results. On the originating PC, driver 621.01 cleared high idle clocks. Its unlocked throughput was not retested. [Driver and clock observations](docs/ORIGINATING-RESULTS.md#later-observations)
 
 ## Validation and source
 
 - The Windows entry point built a single-card package for the installed RTX 3090. A mixed RTX 3090 and RTX 4070 Super package built with simulated card identities and produced both EFI applications and 13 verified assets.
-- Host tests covered all 73 catalog IDs, VRAM inputs, exact one- and two-card matching, mixed-family assets, probe-log gating and interrupted staging. Physical unlock and recovery through `RTX.ps1` remain pending.
-- The downloadable ZIP is source-only. The engine, pinned dependencies and NVIDIA inputs are obtained during the local build. The kit includes the two PowerShell workflows, source patches, hardware catalogs and the per-card tensor tests.
+- Host tests covered all 73 catalog IDs, VRAM inputs, exact one- through sixteen-card matching, mixed-family assets, probe-log gating and interrupted staging. Physical unlock and recovery through `RTX.ps1` remain pending.
+- The source ZIP is source-only; the built ZIP also contains verified loaders and the asset tool. The engine, pinned dependencies and NVIDIA inputs are obtained during the local build. The kit includes the two PowerShell workflows, source patches, hardware catalogs and the per-card tensor tests.
 
 [Validation report](VALIDATION.txt) · [Change history](CHANGELOG.md) · [Pinned source manifest](pinned-source.json) · [Notices](NOTICES.txt) · [GPL-2.0-only license](LICENSE)
 
-The v0.3.0 workflow builds on **physicsdolphin/nv-uefi-unlocker**. The capture-based route builds on **Windows GPU UNLOCK**, **jingx8885's dual-GPU contribution**, **Zagitta/gpu-unlock**, and earlier port work. [Pinned v0.3.0 engine](https://github.com/physicsdolphin/nv-uefi-unlocker/blob/37327d53dfae1f475638cdb8897b56d3edd4eb20)
+The RTX 30/40 workflow builds on **physicsdolphin/nv-uefi-unlocker**. The capture-based route builds on **Windows GPU UNLOCK**, **jingx8885's dual-GPU contribution**, **Zagitta/gpu-unlock**, and earlier port work. [Pinned v0.3.0 engine](https://github.com/physicsdolphin/nv-uefi-unlocker/blob/37327d53dfae1f475638cdb8897b56d3edd4eb20)
 
 ## Capture-based RTX 30 workflow
 

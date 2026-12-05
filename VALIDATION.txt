@@ -1,3 +1,42 @@
+Universal kit v0.4.0 — validation record, 2026-12-05
+
+Current integration checks:
+- Both x86_64-unknown-uefi release builds (kit; tx,kit) compiled using
+  Rust/Cargo 1.95.0 with locked dependencies. Warnings were limited to
+  existing unused helper functions.
+- Native Windows asset-generation executable compiled successfully.
+- Full New-RtxPackage prebuilt route completed: exact pinned checkout,
+  reviewed patch/hash verification, native extraction and generation of
+  Ampere and Ada firmware, and final source re-verification. Synthetic
+  host-only family selectors chose both families; no receipt, target
+  manifest, USB or hardware operation was performed by that build check.
+- NVIDIA source and Arch package input hashes passed. Both extracted GSP
+  files, both boot chains, shared scrubber and both payloads passed their
+  content checks. Generated firmware stays outside the release ZIPs.
+- 124 Rust sim tests passed: 106 unit tests plus 9 signature, 5 claim and
+  4 target-manifest tests, including 16-card exact matching and overflow.
+- 72 Python tests passed across benchmarks, comparisons, assets, node
+  bundles and fleet planning/transport. SSH tests use fixtures.
+- PowerShell: 50 legacy runner, 54 dual runner, 53 source-helper and
+  108 catalog/inventory assertions passed. The media test exercised a
+  sixteen-card mixed-family set through probe and unlock staging using
+  placeholder files. Prebuilt tamper/provenance checks passed.
+- All PowerShell scripts parsed under PowerShell 7. Source pin, patch
+  hash, post-patch file hashes and staged Git-index verification passed.
+- Current NVIDIA table comparison found the same 48 RTX 30 and 25 RTX 40
+  device IDs as the kit catalogs. The evidence index covers every ID;
+  45 IDs have an explicit device section located in the indexed source.
+- The originating RTX 3090 research files are unchanged from repository
+  revision f6b507290b29d6aacf1ae800ca6b3b5645d89c33.
+
+Hardware evidence comes from the retained RTX 3090 data and the attributed
+external reports in docs/UNLOCK-EVIDENCE.md. No new hardware boot, GPU
+benchmark, USB operation or remote-node deployment was performed here.
+Software capacity is 1–16 cards per node; the cited upstream four-card
+report is not evidence of physical testing of every sixteen-card platform.
+
+Historical validation record follows, unchanged:
+
 Starter Kit 0.3.0 test build, 2026-11-04
 
 - Built the exact patched Rust engine from v2.1.11-diag2 with locked

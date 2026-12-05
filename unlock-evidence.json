@@ -1,0 +1,1936 @@
+{
+  "schema_version": 1,
+  "indexed_date": "2026-12-05",
+  "evidence_revision": "fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be",
+  "evidence_document_sha256": "519963c230e4efae48ad2d5230e75940f86061200f9b03c761db14944b98a3f7",
+  "meaning": "Related reports include successes, failures and retention limits. A section mention is not a success certification. Source revision for evidence is distinct from the pinned execution backend.",
+  "originating_data": "research/originating-rtx3090",
+  "other_sources": [
+    {
+      "url": "https://github.com/Zagitta/gpu-unlock/discussions/238",
+      "role": "Linux owner reports; separate operating-system evidence"
+    },
+    {
+      "url": "https://github.com/JustAResearcher/gpu-unlock-ada/blob/main/rtx4090-register-report.md",
+      "role": "Ada transaction and instruction-rate measurements"
+    },
+    {
+      "url": "https://github.com/ZeroHackz/gpu-unlock-windows",
+      "role": "Board-specific two-card AD106 Windows port"
+    },
+    {
+      "url": "https://github.com/MindAllik/GPU-Tensor-Unlock-Universal",
+      "role": "Alternative multi-stage UEFI implementation reviewed for comparison"
+    },
+    {
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/312",
+      "role": "Four RTX 3080 Ti Windows array report"
+    },
+    {
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/96",
+      "role": "Two RTX 3090 application-results report"
+    }
+  ],
+  "devices": [
+    {
+      "device_id": "2203",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3090 Ti",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-9",
+          "title": "GA102 \u00b7 3090 Ti 2203 / 3090 2204 / 3080 2206 / 3080 12GB 220a / 3080 LHR 2216 / 3080 Ti 2208 / CMP 90HX 220d etc. (0x2200..=0x223f routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/2216-z690-323/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue312-2208-quad-x399/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/vm-vfio-qemu-ga102-2205/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/handoff-lowmem.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/163",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/176",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/181",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/196",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/203",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/211",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/227",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/256",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/260",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/96",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/106",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/109",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/133",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/135",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/146",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/15",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/159",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/165",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/195",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/201",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/210",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/218",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/228",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/230",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/231",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/235",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/238",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241#issuecomment-6894516749",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/269",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/29",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/312",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/323",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54",
+            "https://www.bilibili.com/opus/1266090375307591685"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2204",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3090",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-9",
+          "title": "GA102 \u00b7 3090 Ti 2203 / 3090 2204 / 3080 2206 / 3080 12GB 220a / 3080 LHR 2216 / 3080 Ti 2208 / CMP 90HX 220d etc. (0x2200..=0x223f routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/2216-z690-323/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue312-2208-quad-x399/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/vm-vfio-qemu-ga102-2205/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/handoff-lowmem.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/163",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/176",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/181",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/196",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/203",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/211",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/227",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/256",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/260",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/96",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/106",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/109",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/133",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/135",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/146",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/15",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/159",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/165",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/195",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/201",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/210",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/218",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/228",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/230",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/231",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/235",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/238",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241#issuecomment-6894516749",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/269",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/29",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/312",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/323",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54",
+            "https://www.bilibili.com/opus/1266090375307591685"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2206",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3080 10GB",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-9",
+          "title": "GA102 \u00b7 3090 Ti 2203 / 3090 2204 / 3080 2206 / 3080 12GB 220a / 3080 LHR 2216 / 3080 Ti 2208 / CMP 90HX 220d etc. (0x2200..=0x223f routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/2216-z690-323/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue312-2208-quad-x399/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/vm-vfio-qemu-ga102-2205/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/handoff-lowmem.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/163",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/176",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/181",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/196",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/203",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/211",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/227",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/256",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/260",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/96",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/106",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/109",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/133",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/135",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/146",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/15",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/159",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/165",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/195",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/201",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/210",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/218",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/228",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/230",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/231",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/235",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/238",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241#issuecomment-6894516749",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/269",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/29",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/312",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/323",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54",
+            "https://www.bilibili.com/opus/1266090375307591685"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2207",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3070 Ti",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2208",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3080 Ti",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-9",
+          "title": "GA102 \u00b7 3090 Ti 2203 / 3090 2204 / 3080 2206 / 3080 12GB 220a / 3080 LHR 2216 / 3080 Ti 2208 / CMP 90HX 220d etc. (0x2200..=0x223f routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/2216-z690-323/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue312-2208-quad-x399/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/vm-vfio-qemu-ga102-2205/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/handoff-lowmem.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/163",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/176",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/181",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/196",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/203",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/211",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/227",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/256",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/260",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/96",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/106",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/109",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/133",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/135",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/146",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/15",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/159",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/165",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/195",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/201",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/210",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/218",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/228",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/230",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/231",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/235",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/238",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241#issuecomment-6894516749",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/269",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/29",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/312",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/323",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54",
+            "https://www.bilibili.com/opus/1266090375307591685"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "220a",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3080 12GB",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-9",
+          "title": "GA102 \u00b7 3090 Ti 2203 / 3090 2204 / 3080 2206 / 3080 12GB 220a / 3080 LHR 2216 / 3080 Ti 2208 / CMP 90HX 220d etc. (0x2200..=0x223f routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/2216-z690-323/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue312-2208-quad-x399/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/vm-vfio-qemu-ga102-2205/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/handoff-lowmem.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/163",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/176",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/181",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/196",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/203",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/211",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/227",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/256",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/260",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/96",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/106",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/109",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/133",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/135",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/146",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/15",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/159",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/165",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/195",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/201",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/210",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/218",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/228",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/230",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/231",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/235",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/238",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241#issuecomment-6894516749",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/269",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/29",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/312",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/323",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54",
+            "https://www.bilibili.com/opus/1266090375307591685"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2216",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3080 10GB LHR",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-9",
+          "title": "GA102 \u00b7 3090 Ti 2203 / 3090 2204 / 3080 2206 / 3080 12GB 220a / 3080 LHR 2216 / 3080 Ti 2208 / CMP 90HX 220d etc. (0x2200..=0x223f routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/2216-z690-323/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue312-2208-quad-x399/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/vm-vfio-qemu-ga102-2205/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/handoff-lowmem.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/163",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/176",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/181",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/196",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/203",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/211",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/227",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/256",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/260",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/96",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/106",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/109",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/133",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/135",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/146",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/15",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/159",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/165",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/195",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/201",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/210",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/218",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/228",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/230",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/231",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/235",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/238",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/241#issuecomment-6894516749",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/269",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/29",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/312",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/323",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54",
+            "https://www.bilibili.com/opus/1266090375307591685"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2414",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060 Ti",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-10b",
+          "title": "GA103 \u00b7 3060 Ti 2414",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/133",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/157"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2420",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3080 Ti Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-10",
+          "title": "GA103M \u00b7 3080 Ti Laptop 2420",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/27"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2460",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3080 Ti Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2482",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3070 Ti",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-11",
+          "title": "GA104 \u00b7 3070 Ti 2482 / 3070 2484\u2013248c / 3060 GA104 2487 / 3070 16 GB modded 2488 / 3060 Ti 2489 etc. (whole 0x24xx range routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue276-xps8940-renumbering/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-revive",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/249",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/253",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/285",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/287",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/291",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/11",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/164",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/194",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/199",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/232",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/276",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/282",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/288",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/317",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2484",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3070",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-11",
+          "title": "GA104 \u00b7 3070 Ti 2482 / 3070 2484\u2013248c / 3060 GA104 2487 / 3070 16 GB modded 2488 / 3060 Ti 2489 etc. (whole 0x24xx range routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue276-xps8940-renumbering/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-revive",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/249",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/253",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/285",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/287",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/291",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/11",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/164",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/194",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/199",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/232",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/276",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/282",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/288",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/317",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2486",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060 Ti",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2487",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-11",
+          "title": "GA104 \u00b7 3070 Ti 2482 / 3070 2484\u2013248c / 3060 GA104 2487 / 3070 16 GB modded 2488 / 3060 Ti 2489 etc. (whole 0x24xx range routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue276-xps8940-renumbering/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-revive",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/249",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/253",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/285",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/287",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/291",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/11",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/164",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/194",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/199",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/232",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/276",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/282",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/288",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/317",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2488",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3070",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-11",
+          "title": "GA104 \u00b7 3070 Ti 2482 / 3070 2484\u2013248c / 3060 GA104 2487 / 3070 16 GB modded 2488 / 3060 Ti 2489 etc. (whole 0x24xx range routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue276-xps8940-renumbering/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-revive",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/249",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/253",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/285",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/287",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/291",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/11",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/164",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/194",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/199",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/232",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/276",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/282",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/288",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/317",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2489",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060 Ti",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-11",
+          "title": "GA104 \u00b7 3070 Ti 2482 / 3070 2484\u2013248c / 3060 GA104 2487 / 3070 16 GB modded 2488 / 3060 Ti 2489 etc. (whole 0x24xx range routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/issue276-xps8940-renumbering/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-revive",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#thunderbolt",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/249",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/253",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/285",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/287",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/291",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/11",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/164",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/194",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/199",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/232",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/276",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/282",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/288",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/317",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/54"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "249c",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3080 Laptop GPU / GeForce RTX 3060 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "249d",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3070 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-12",
+          "title": "GA104M \u00b7 3070 Laptop 249d / 3070 Ti Laptop 24a0",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/248",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/171",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/224",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/28",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/6"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "24a0",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3070 Ti Laptop GPU / GeForce RTX 3060 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-12",
+          "title": "GA104M \u00b7 3070 Laptop 249d / 3070 Ti Laptop 24a0",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/248",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/171",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/224",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/28",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/6"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "24c7",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "24c9",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060 Ti",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "24dc",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3080 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "24dd",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3070 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "24e0",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3070 Ti Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2503",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2504",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2507",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-13",
+          "title": "GA106 (incl. M) \u00b7 3060 2501\u20132509 / 3050 8GB 2507 / 3060 Laptop 2560 etc. (whole 0x25xx range routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#gain",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-winrtd3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/handoff-lowmem.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/ssdiag-platform-gates.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/121",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/131",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/150",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/214",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/126",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/146",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/147",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/206",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/244",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/281",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/300",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/303",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/52",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/6",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/70",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/71",
+            "https://shisa84.github.io/rtx3060-unlocked-vs-rtx5050-comfyui/"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2508",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 OEM",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2520",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2521",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2523",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 Ti Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2544",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2560",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3060 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-13",
+          "title": "GA106 (incl. M) \u00b7 3060 2501\u20132509 / 3050 8GB 2507 / 3060 Laptop 2560 etc. (whole 0x25xx range routed)",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#gain",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-winrtd3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/handoff-lowmem.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/ssdiag-platform-gates.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/121",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/131",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/150",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/214",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/126",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/146",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/147",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/206",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/244",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/281",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/300",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/303",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/52",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/6",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/70",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/71",
+            "https://shisa84.github.io/rtx3060-unlocked-vs-rtx5050-comfyui/"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2563",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 Ti Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2582",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-14",
+          "title": "GA107 \u00b7 3050 2582 / 2583 / 2584 / RTX 2050 25a9 / MX570 25a6 / 3050 Laptop 25a2 etc.",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/3050-25a2-321/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/128",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/142",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/148",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/172",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/188",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/236",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/254",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/262",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/266",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/277",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/314",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/319",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/321",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/37",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/9"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2584",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-14",
+          "title": "GA107 \u00b7 3050 2582 / 2583 / 2584 / RTX 2050 25a9 / MX570 25a6 / 3050 Laptop 25a2 etc.",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/3050-25a2-321/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/128",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/142",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/148",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/172",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/188",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/236",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/254",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/262",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/266",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/277",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/314",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/319",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/321",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/37",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/9"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "25a0",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 Ti Laptop GPU / GeForce RTX 3060 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "25a2",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 Laptop GPU / GeForce RTX 3050 Ti Laptop GPU / GeForce RTX 3060 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-14",
+          "title": "GA107 \u00b7 3050 2582 / 2583 / 2584 / RTX 2050 25a9 / MX570 25a6 / 3050 Laptop 25a2 etc.",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/3050-25a2-321/README.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/128",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/142",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/148",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/172",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/188",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/236",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/254",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/262",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/266",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/277",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/314",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/319",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/321",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/37",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/9"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "25a5",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "25ab",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 4GB Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "25ac",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 6GB Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "25e0",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 Ti Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "25e2",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "25e5",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "25ec",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 6GB Laptop GPU",
+      "series": 30,
+      "asset_family": "ga102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2822",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 A Laptop GPU",
+      "series": 30,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "28a3",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 A Laptop GPU",
+      "series": 30,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "28e3",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 3050 A Laptop GPU",
+      "series": 30,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "family-evidence-only-in-this-index",
+      "compatibility_sections": [],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2684",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4090",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-8",
+          "title": "AD102 \u00b7 4090 2684 / 4090D 2685 / 4070TiS 2689",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/theoretical-uplift.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/167",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/175",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/217",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/69"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2685",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4090 D",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-8",
+          "title": "AD102 \u00b7 4090 2684 / 4090D 2685 / 4070TiS 2689",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/theoretical-uplift.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/167",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/175",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/217",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/69"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2689",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4070 Ti SUPER",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-8",
+          "title": "AD102 \u00b7 4090 2684 / 4090D 2685 / 4070TiS 2689",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/theoretical-uplift.en.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/167",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/175",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/217",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/69"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2702",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4080 SUPER",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-7",
+          "title": "AD103 \u00b7 4080S 2702 / 4080 2704 / 4070TiS 2705 / 4070 2709 / 4090M 2757 / 2717",
+          "related_reports": [
+            "https://github.com/JustAResearcher/gpu-unlock-ada/issues/132",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/uefi-2757-m18r1/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/104",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/143",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/213",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/72",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/107",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/110",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/128",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/198",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/204",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/221",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/261",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/294",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/36",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/53",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/8"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2704",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4080",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-7",
+          "title": "AD103 \u00b7 4080S 2702 / 4080 2704 / 4070TiS 2705 / 4070 2709 / 4090M 2757 / 2717",
+          "related_reports": [
+            "https://github.com/JustAResearcher/gpu-unlock-ada/issues/132",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/uefi-2757-m18r1/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/104",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/143",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/213",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/72",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/107",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/110",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/128",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/198",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/204",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/221",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/261",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/294",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/36",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/53",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/8"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2705",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4070 Ti SUPER",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-7",
+          "title": "AD103 \u00b7 4080S 2702 / 4080 2704 / 4070TiS 2705 / 4070 2709 / 4090M 2757 / 2717",
+          "related_reports": [
+            "https://github.com/JustAResearcher/gpu-unlock-ada/issues/132",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/uefi-2757-m18r1/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/104",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/143",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/213",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/72",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/107",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/110",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/128",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/198",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/204",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/221",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/261",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/294",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/36",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/53",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/8"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2709",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4070",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-7",
+          "title": "AD103 \u00b7 4080S 2702 / 4080 2704 / 4070TiS 2705 / 4070 2709 / 4090M 2757 / 2717",
+          "related_reports": [
+            "https://github.com/JustAResearcher/gpu-unlock-ada/issues/132",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/uefi-2757-m18r1/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/104",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/143",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/213",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/72",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/107",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/110",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/128",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/198",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/204",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/221",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/261",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/294",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/36",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/53",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/8"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2717",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4090 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-7",
+          "title": "AD103 \u00b7 4080S 2702 / 4080 2704 / 4070TiS 2705 / 4070 2709 / 4090M 2757 / 2717",
+          "related_reports": [
+            "https://github.com/JustAResearcher/gpu-unlock-ada/issues/132",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/uefi-2757-m18r1/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/104",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/143",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/213",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/72",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/107",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/110",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/128",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/198",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/204",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/221",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/261",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/294",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/36",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/53",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/8"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2757",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4090 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-7",
+          "title": "AD103 \u00b7 4080S 2702 / 4080 2704 / 4070TiS 2705 / 4070 2709 / 4090M 2757 / 2717",
+          "related_reports": [
+            "https://github.com/JustAResearcher/gpu-unlock-ada/issues/132",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/uefi-2757-m18r1/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/104",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/143",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/213",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/72",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/107",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/110",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/128",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/198",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/204",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/221",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/261",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/294",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/36",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/53",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/8"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2782",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4070 Ti",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-6",
+          "title": "AD104 \u00b7 4070Ti 2782 / 4070S 2783 / 4070 2786 / 4060Ti 2788 / 4080 Laptop 27a0 / 27e0",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/140",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/243",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/255",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/307",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/105",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/242",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/252",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/254",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/279",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/305"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2783",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4070 SUPER",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-6",
+          "title": "AD104 \u00b7 4070Ti 2782 / 4070S 2783 / 4070 2786 / 4060Ti 2788 / 4080 Laptop 27a0 / 27e0",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/140",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/243",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/255",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/307",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/105",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/242",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/252",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/254",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/279",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/305"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2786",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4070",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-6",
+          "title": "AD104 \u00b7 4070Ti 2782 / 4070S 2783 / 4070 2786 / 4060Ti 2788 / 4080 Laptop 27a0 / 27e0",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/140",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/243",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/255",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/307",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/105",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/242",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/252",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/254",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/279",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/305"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2788",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4060 Ti",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-6",
+          "title": "AD104 \u00b7 4070Ti 2782 / 4070S 2783 / 4070 2786 / 4060Ti 2788 / 4080 Laptop 27a0 / 27e0",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/140",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/243",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/255",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/307",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/105",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/242",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/252",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/254",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/279",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/305"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "27a0",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4080 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-6",
+          "title": "AD104 \u00b7 4070Ti 2782 / 4070S 2783 / 4070 2786 / 4060Ti 2788 / 4080 Laptop 27a0 / 27e0",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/140",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/243",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/255",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/307",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/105",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/242",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/252",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/254",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/279",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/305"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "27e0",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4080 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-6",
+          "title": "AD104 \u00b7 4070Ti 2782 / 4070S 2783 / 4070 2786 / 4060Ti 2788 / 4080 Laptop 27a0 / 27e0",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/community-reports.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/140",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/243",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/255",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/307",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/105",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/242",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/252",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/254",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/279",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/305"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2803",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4060 Ti",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-4",
+          "title": "AD106 \u00b7 4060Ti 2803 / 4060Ti 16G 2805 / 4060 2808",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/ad106-2805-nuc13/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/ad106-4060ti-desktop/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#reconnect",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/274",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/276",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/30",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/33",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/51",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/56"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2805",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4060 Ti",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-4",
+          "title": "AD106 \u00b7 4060Ti 2803 / 4060Ti 16G 2805 / 4060 2808",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/ad106-2805-nuc13/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/ad106-4060ti-desktop/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#reconnect",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/274",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/276",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/30",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/33",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/51",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/56"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2808",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4060",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-4",
+          "title": "AD106 \u00b7 4060Ti 2803 / 4060Ti 16G 2805 / 4060 2808",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/ad106-2805-nuc13/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/ad106-4060ti-desktop/report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#reconnect",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/274",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/276",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/30",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/33",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/51",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/56"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2820",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4070 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-5",
+          "title": "AD106 \u00b7 4070 Laptop 2820 / 2860",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-winrtd3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#sleep",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/open-questions.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/226",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/226#discussioncomment:19532486",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/10",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/202",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/273"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2860",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4070 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-5",
+          "title": "AD106 \u00b7 4070 Laptop 2820 / 2860",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-winrtd3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#sleep",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/open-questions.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/226",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/226#discussioncomment:19532486",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/10",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/202",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/273"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "2882",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4060",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-2",
+          "title": "AD107 \u00b7 4060 2882 / 4060 Laptop 28a0 / 4050M 28e1",
+          "related_reports": [
+            "https://github.com/bailu974/nv-uefi-unlocker-on-SecureBoot",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/229",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/250",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/124",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/136",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/257",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/50"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "28a0",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4060 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-2",
+          "title": "AD107 \u00b7 4060 2882 / 4060 Laptop 28a0 / 4050M 28e1",
+          "related_reports": [
+            "https://github.com/bailu974/nv-uefi-unlocker-on-SecureBoot",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/229",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/250",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/124",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/136",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/257",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/50"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "28a1",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4050 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-3",
+          "title": "AD107 \u00b7 4050 Laptop 28a1",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/evidence/m1-ad107-laptop/log.md"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "28e0",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4060 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-1",
+          "title": "AD107 \u00b7 4060 Laptop 28e0",
+          "related_reports": [
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/ada28e0-uefi-report.md",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/faq.en.md#relock-winrtd3",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/284",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/119",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/251",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/292",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/63"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    },
+    {
+      "device_id": "28e1",
+      "vendor_id": "10de",
+      "model": "GeForce RTX 4050 Laptop GPU",
+      "series": 40,
+      "asset_family": "ad102",
+      "implemented": true,
+      "evidence_index_status": "device-section-located",
+      "compatibility_sections": [
+        {
+          "url": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#device-2",
+          "title": "AD107 \u00b7 4060 2882 / 4060 Laptop 28a0 / 4050M 28e1",
+          "related_reports": [
+            "https://github.com/bailu974/nv-uefi-unlocker-on-SecureBoot",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/229",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/250",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/124",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/136",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/257",
+            "https://github.com/physicsdolphin/nv-uefi-unlocker/issues/50"
+          ]
+        }
+      ],
+      "family_source": "https://github.com/physicsdolphin/nv-uefi-unlocker/blob/fb0fedf4374d62f4aa1ef8e6899e3321c8bde8be/docs/compatibility.en.md#routing",
+      "kit_hardware_tested": false
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 diff --git a/loader/Cargo.toml b/loader/Cargo.toml
-index 20280ee9eb7968f13046ebfe3d02e2ca0f708ccf..ae0ca12af9f108dd18dc6170fb942a67766aad99 100644
+index 20280ee..ae0ca12 100644
 --- a/loader/Cargo.toml
 +++ b/loader/Cargo.toml
 @@ -19,6 +19,8 @@ default = []
@@ -12,7 +12,7 @@ index 20280ee9eb7968f13046ebfe3d02e2ca0f708ccf..ae0ca12af9f108dd18dc6170fb942a67
  [build-dependencies]
  # none: build.rs uses std only
 diff --git a/loader/src/banner.rs b/loader/src/banner.rs
-index 7b6ab98fbe91f817349809c93129e87252585b5c..09913d443a8213760a46f54f13dce2378324b0ae 100644
+index 7b6ab98..09913d4 100644
 --- a/loader/src/banner.rs
 +++ b/loader/src/banner.rs
 @@ -5,7 +5,12 @@ use log::info;
@@ -40,16 +40,17 @@ index 7b6ab98fbe91f817349809c93129e87252585b5c..09913d443a8213760a46f54f13dce237
  }
 diff --git a/loader/src/kit_targets.rs b/loader/src/kit_targets.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..18edb021b25128d011cf2ff8949739310639748d
+index 0000000..aba89b1
 --- /dev/null
 +++ b/loader/src/kit_targets.rs
-@@ -0,0 +1,77 @@
+@@ -0,0 +1,78 @@
 +//! Starter kit target manifest, shared with the host-side contract tests.
 +
 +use alloc::vec::Vec;
 +
-+// Version/nonce header and two 26-byte rows with CRLF.
-+const MAX_BYTES: usize = 97;
++// Version/nonce header and up to sixteen 26-byte rows with CRLF.
++pub const MAX_TARGETS: usize = 16;
++const MAX_BYTES: usize = 41 + 28 * MAX_TARGETS;
 +
 +#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 +pub struct Target {
@@ -70,7 +71,7 @@ index 0000000000000000000000000000000000000000..18edb021b25128d011cf2ff894973931
 +    let mut targets = Vec::new();
 +    for line in lines {
 +        let row = line.as_bytes();
-+        if targets.len() == 2
++        if targets.len() == MAX_TARGETS
 +            || row.len() != 26
 +            || row[4] != b':'
 +            || row[7] != b':'
@@ -114,7 +115,7 @@ index 0000000000000000000000000000000000000000..18edb021b25128d011cf2ff894973931
 +}
 +
 +pub fn matches(expected: &[Target], discovered: &[Target]) -> bool {
-+    (1..=2).contains(&expected.len())
++    (1..=MAX_TARGETS).contains(&expected.len())
 +        && discovered.len() == expected.len()
 +        && expected.iter().all(|target| {
 +            discovered.iter().filter(|observed| *observed == target).count() == 1
@@ -122,7 +123,7 @@ index 0000000000000000000000000000000000000000..18edb021b25128d011cf2ff894973931
 +        && discovered.iter().all(|target| expected.contains(target))
 +}
 diff --git a/loader/src/logging.rs b/loader/src/logging.rs
-index 116c9fd828dad5cb786242a6536467dc91b6377f..bce4d1c14287cf77e977e11fd1ec26ea15520b02 100644
+index 116c9fd..bce4d1c 100644
 --- a/loader/src/logging.rs
 +++ b/loader/src/logging.rs
 @@ -144,6 +144,7 @@ impl Log for DualLogger {
@@ -134,7 +135,7 @@ index 116c9fd828dad5cb786242a6536467dc91b6377f..bce4d1c14287cf77e977e11fd1ec26ea
              if let Some(f) = (*self.file.get()).as_mut() {
                  let ok = f.write(line.as_bytes()).is_ok() && (!flush || f.flush().is_ok());
 diff --git a/loader/src/main.rs b/loader/src/main.rs
-index 91a30f2fca9fee6427ba3a89bf43ab8928af52af..c2fbaa476325dc647862cc35a35cae42ea5bd2a4 100644
+index 91a30f2..c2fbaa4 100644
 --- a/loader/src/main.rs
 +++ b/loader/src/main.rs
 @@ -20,6 +20,8 @@ mod logging;
@@ -498,7 +499,7 @@ index 91a30f2fca9fee6427ba3a89bf43ab8928af52af..c2fbaa476325dc647862cc35a35cae42
              info!("SELECTOR RESULT: transaction complete");
              tx::handoff_out(&pci);
 diff --git a/loader/src/pci.rs b/loader/src/pci.rs
-index 7a348303884c10605f707738b33cf7922b53ddb5..ef2de86f70bd00e4fc809032fea19a9bd85ab749 100644
+index 7a34830..ef2de86 100644
 --- a/loader/src/pci.rs
 +++ b/loader/src/pci.rs
 @@ -200,6 +200,49 @@ impl PciIo {
@@ -652,7 +653,7 @@ index 7a348303884c10605f707738b33cf7922b53ddb5..ef2de86f70bd00e4fc809032fea19a9b
      let clean: alloc::vec::Vec<u8> = raw
          .iter()
 diff --git a/loader/src/tx.rs b/loader/src/tx.rs
-index 40c23c065700ddfa581726dd8fa6afb39f0ae142..967244c9f275c1e1dcc5a9f89380f2cad6150a13 100644
+index 40c23c0..967244c 100644
 --- a/loader/src/tx.rs
 +++ b/loader/src/tx.rs
 @@ -827,7 +827,9 @@ pub fn read_boot_file(path: &str) -> Option<alloc::vec::Vec<u8>> {
@@ -685,7 +686,7 @@ index 40c23c065700ddfa581726dd8fa6afb39f0ae142..967244c9f275c1e1dcc5a9f89380f2ca
      } else {
          crate::tx_detach::pm_preflight(gpu.pci).map_err(|e| {
 diff --git a/loader/src/tx_detach.rs b/loader/src/tx_detach.rs
-index ef1eb88bf5664958ebb6167434371ffcc50d0d3f..d76303272ce7e43728efdd5086cbc9f4d7d3c970 100644
+index ef1eb88..d763032 100644
 --- a/loader/src/tx_detach.rs
 +++ b/loader/src/tx_detach.rs
 @@ -198,11 +198,24 @@ pub struct PmEntry {
@@ -713,12 +714,29 @@ index ef1eb88bf5664958ebb6167434371ffcc50d0d3f..d76303272ce7e43728efdd5086cbc9f4
      if warm {
          info!("PM: WARM ENTRY (resume/fast-startup handoff, not a POST): the previous session's device context is still in this function; the unlock may not survive the Windows handoff");
          if crate::tx::probe_file("\\tx-require-d0.txt") {
+diff --git a/release/make-usbroot.ps1 b/release/make-usbroot.ps1
+index 9ce157e..c8da535 100644
+--- a/release/make-usbroot.ps1
++++ b/release/make-usbroot.ps1
+@@ -141,9 +141,9 @@ $Sources = @(
+         Sha256 = "7E118923C7A23EDC36114D63273A46E3E04E9AF98695A42203E7AC2DFE9FC1DC"
+     },
+     @{
+-        Name = "nvidia-utils-610.43.03-1-x86_64_v3.pkg.tar.zst"
+-        Urls = @("https://archive.cachyos.org/archive/cachyos-v3/nvidia-utils-610.43.03-1-x86_64_v3.pkg.tar.zst")
+-        Sha256 = "E17E7C92EEFFA178B0FE1F40EB17A47095F8FC3CE4A77BF115CF5BD5A4DF86E9"
++        Name = "nvidia-utils-610.43.03-1-x86_64.pkg.tar.zst"
++        Urls = @("https://archive.archlinux.org/packages/n/nvidia-utils/nvidia-utils-610.43.03-1-x86_64.pkg.tar.zst")
++        Sha256 = "C3367FF68632AC7DAF6CA50EF7CBDD1CB5D09F7FE0B26125B312C73E52A34CF4"
+     }
+ )
+ 
 diff --git a/sim/tests/kit_targets.rs b/sim/tests/kit_targets.rs
 new file mode 100644
-index 0000000000000000000000000000000000000000..ab3aad46f4b344793dc562159de389dd8223f97a
+index 0000000..bda06e2
 --- /dev/null
 +++ b/sim/tests/kit_targets.rs
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,85 @@
 +extern crate alloc;
 +
 +#[path = "../../loader/src/kit_targets.rs"]
@@ -763,7 +781,6 @@ index 0000000000000000000000000000000000000000..ab3aad46f4b344793dc562159de389dd
 +        manifest(&["0000:07:00.1 2204 39873842"]),
 +        manifest(&["0000:07:00.0 2204 39870000"]),
 +        manifest(&[AMPERE, "0000:07:00.0 2704 88821043"]),
-+        manifest(&[AMPERE, ADA, "0000:09:00.0 2704 88821043"]),
 +    ];
 +    for text in invalid {
 +        assert!(kit_targets::parse(text.as_bytes()).is_none(), "{text:?}");
@@ -788,4 +805,20 @@ index 0000000000000000000000000000000000000000..ab3aad46f4b344793dc562159de389dd
 +    for discovered in variants {
 +        assert!(!kit_targets::matches(&expected, &discovered), "{discovered:?}");
 +    }
++}
++
++#[test]
++fn accepts_sixteen_and_refuses_seventeenth_or_duplicate() {
++    let rows: Vec<String> = (1..=16).map(|bus| format!("0000:{bus:02x}:00.0 2204 39873842")).collect();
++    let text = format!("{HEADER}\r\n{}\r\n", rows.join("\r\n"));
++    let (_, expected) = kit_targets::parse(text.as_bytes()).unwrap();
++    assert_eq!(expected.len(), 16);
++    let mut reversed = expected.clone();
++    reversed.reverse();
++    assert!(kit_targets::matches(&expected, &reversed));
++    reversed[15] = reversed[0];
++    assert!(!kit_targets::matches(&expected, &reversed));
++    assert!(!kit_targets::matches(&expected, &expected[..15]));
++    let overflow = format!("{text}0000:11:00.0 2204 39873842\r\n");
++    assert!(kit_targets::parse(overflow.as_bytes()).is_none());
 +}

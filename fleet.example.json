@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {"id": "rig-01", "host": "rig-01", "kit_path": "C:\\GPU-Unlock", "drive": "E"},
+    {"id": "rig-02", "host": "rig-02", "kit_path": "C:\\GPU-Unlock", "drive": "F"}
+  ]
+}

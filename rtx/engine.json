@@ -3,7 +3,7 @@
   "SourceCommit": "37327d53dfae1f475638cdb8897b56d3edd4eb20",
   "UpstreamRelease": "v2.1.11-diag2",
   "DevelopmentCommit": "91612dadacb2af3b87766b5339babe665ad567cd",
-  "PatchSha256": "6bf3034cc7495011a0f2ca60aed8ed18816b1c9a020312b03ff4de89e21c06a3",
+  "PatchSha256": "19435d17125954d03d2aa169c064262c2a4ca2d12f77b594f049f9ed7de65979",
   "Files": [
     {
       "Path": "loader/Cargo.toml",
@@ -15,7 +15,7 @@
     },
     {
       "Path": "loader/src/kit_targets.rs",
-      "Sha256": "fda47f95dd3c7ff0b1839391dffee9d74789d8af731a276fa02657813e70706a"
+      "Sha256": "cc8ca5ad07026dc333499d247d1a70a2b5d54888b3a7cdc2862714a055728eca"
     },
     {
       "Path": "loader/src/logging.rs",
@@ -39,7 +39,30 @@
     },
     {
       "Path": "sim/tests/kit_targets.rs",
-      "Sha256": "f3df496ae439e0cd1c09293366c0b187ed1522c63038d265d7ff56ae02c5caba"
+      "Sha256": "202eb40663d50e744afd051761e535cfda6e11ea729b43b24e120b0cbce0ef59"
+    },
+    {
+      "Path": "release/make-usbroot.ps1",
+      "Sha256": "8b574f5aaf9f3f7f4ccaf2eb9c928fb758d27156ad44244506c2ace9a4efc42b"
     }
-  ]
+  ],
+  "MaximumTargets": 16,
+  "Prebuilt": {
+    "PatchSha256": "19435d17125954d03d2aa169c064262c2a4ca2d12f77b594f049f9ed7de65979",
+    "RustVersion": "1.95.0",
+    "Files": [
+      {
+        "Path": "Probe.EFI",
+        "Sha256": "5437f4af7e81bd7156e66025584bc2c5190575ca97e9b22f46e55abc27244730"
+      },
+      {
+        "Path": "Unlock.EFI",
+        "Sha256": "2155810ff4d0e45a7a6f00abb9502231edc5d98df908b9345b2725cb51eb1258"
+      },
+      {
+        "Path": "assets.exe",
+        "Sha256": "7f71d8be7a88760fcf762ddfbbd0a7079a33fe9889b21778d39d4c772af55f7d"
+      }
+    ]
+  }
 }
