@@ -1,3 +1,11 @@
+# v0.4.0 — 2026-12-05
+
+- Extended the Rust target-manifest contract, Windows inventory, media checks and UUID benchmarks to 1–16 GPUs per node.
+- Added the simple Unlock.ps1 entry point, node bundles, matched array comparisons and SSH fleet orchestration.
+- Indexed published unlock reports for every catalog ID; retained the original RTX 3090 data unchanged.
+- Replaced the retired CachyOS input with the pinned Arch archive; verified both firmware families.
+- Added verified prebuilt loaders and asset-tool support, avoiding a compiler install for the built ZIP.
+
 # Changes
 
 ## 0.3.0 — 2026-11-04 (test build)

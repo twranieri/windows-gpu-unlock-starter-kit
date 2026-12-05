@@ -1,0 +1,92 @@
+{
+  "kit_version": "0.4.0",
+  "date": "2026-12-05",
+  "base_repository": "https://github.com/twranieri/windows-gpu-unlock-starter-kit",
+  "base_commit": "f6b507290b29d6aacf1ae800ca6b3b5645d89c33",
+  "engine": {
+    "SourceUrl": "https://github.com/physicsdolphin/nv-uefi-unlocker.git",
+    "SourceCommit": "37327d53dfae1f475638cdb8897b56d3edd4eb20",
+    "UpstreamRelease": "v2.1.11-diag2",
+    "DevelopmentCommit": "91612dadacb2af3b87766b5339babe665ad567cd",
+    "PatchSha256": "19435d17125954d03d2aa169c064262c2a4ca2d12f77b594f049f9ed7de65979",
+    "Files": [
+      {
+        "Path": "loader/Cargo.toml",
+        "Sha256": "09409e30172ca0a6e3e04219af772c1e46036507e03ca23a0157209aff25d6eb"
+      },
+      {
+        "Path": "loader/src/banner.rs",
+        "Sha256": "f2b156ba60ba5d9d2ec5d545b7b56ef261a8650dd415fcabf8bd356eece02b68"
+      },
+      {
+        "Path": "loader/src/kit_targets.rs",
+        "Sha256": "cc8ca5ad07026dc333499d247d1a70a2b5d54888b3a7cdc2862714a055728eca"
+      },
+      {
+        "Path": "loader/src/logging.rs",
+        "Sha256": "8a3e3149edbf00f8c1528e543e76ef63bffc255cff9e2bc1fbc3795a24c9b9d0"
+      },
+      {
+        "Path": "loader/src/main.rs",
+        "Sha256": "bd09b4f083a5b7a27f45553d28466e396f7cb4686201de89d05a8badac9fed07"
+      },
+      {
+        "Path": "loader/src/pci.rs",
+        "Sha256": "0c6168ab6fa14554f0ea867c0d4f42f940972bf57a5275cbe346fb27fcd7cb16"
+      },
+      {
+        "Path": "loader/src/tx.rs",
+        "Sha256": "08c5a30b3ac8b345586025a88c42f5439840ca07091794a03df0045bea873eb8"
+      },
+      {
+        "Path": "loader/src/tx_detach.rs",
+        "Sha256": "d5d986a476761b041e67aa6bcb3995abd8a96332fc62f1bfd53534143a84dc6f"
+      },
+      {
+        "Path": "sim/tests/kit_targets.rs",
+        "Sha256": "202eb40663d50e744afd051761e535cfda6e11ea729b43b24e120b0cbce0ef59"
+      },
+      {
+        "Path": "release/make-usbroot.ps1",
+        "Sha256": "8b574f5aaf9f3f7f4ccaf2eb9c928fb758d27156ad44244506c2ace9a4efc42b"
+      }
+    ],
+    "MaximumTargets": 16,
+    "Prebuilt": {
+      "PatchSha256": "19435d17125954d03d2aa169c064262c2a4ca2d12f77b594f049f9ed7de65979",
+      "RustVersion": "1.95.0",
+      "Files": [
+        {
+          "Path": "Probe.EFI",
+          "Sha256": "5437f4af7e81bd7156e66025584bc2c5190575ca97e9b22f46e55abc27244730"
+        },
+        {
+          "Path": "Unlock.EFI",
+          "Sha256": "2155810ff4d0e45a7a6f00abb9502231edc5d98df908b9345b2725cb51eb1258"
+        },
+        {
+          "Path": "assets.exe",
+          "Sha256": "7f71d8be7a88760fcf762ddfbbd0a7079a33fe9889b21778d39d4c772af55f7d"
+        }
+      ]
+    }
+  },
+  "checks": {
+    "python_tests": 72,
+    "rust_sim_tests": 124,
+    "powershell_inventory_assertions": 108,
+    "efi_builds": [
+      "kit",
+      "tx,kit"
+    ],
+    "native_asset_build": true,
+    "ampere_asset_generation": true,
+    "ada_asset_generation": true,
+    "full_prebuilt_package_build": true,
+    "new_physical_boot": false,
+    "real_ssh_deployment": false
+  },
+  "maximum_gpus_per_node": 16,
+  "catalog_device_count": 73,
+  "generated_firmware_distributed": false
+}

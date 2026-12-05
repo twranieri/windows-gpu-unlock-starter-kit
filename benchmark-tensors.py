@@ -99,8 +99,8 @@ def gpu_snapshot(selected_bdf=None):
                                 "--format=csv,noheader,nounits"], check=True,
                                capture_output=True, text=True, timeout=15)
     rows = list(csv.reader(completed.stdout.strip().splitlines()))
-    if not 1 <= len(rows) <= 2 or any(len(row) != len(GPU_FIELDS) for row in rows):
-        raise BenchmarkError("Expected one or two NVIDIA GPUs and complete telemetry")
+    if not 1 <= len(rows) <= 16 or any(len(row) != len(GPU_FIELDS) for row in rows):
+        raise BenchmarkError("Expected one to sixteen NVIDIA GPUs and complete telemetry")
     inventory = [dict(zip(GPU_FIELDS, (value.strip() for value in row))) for row in rows]
     for item in inventory:
         item["pci.bus_id"] = canonical_bdf(item["pci.bus_id"])
@@ -109,7 +109,7 @@ def gpu_snapshot(selected_bdf=None):
         raise BenchmarkError("Ambiguous duplicate GPU BDF or UUID in NVIDIA inventory")
     if selected_bdf is None:
         if len(inventory) != 1:
-            raise BenchmarkError("Two NVIDIA GPUs are installed; select one with --gpu full-PCI-BDF")
+            raise BenchmarkError("Multiple NVIDIA GPUs are installed; select one with --gpu full-PCI-BDF")
         gpu = inventory[0]
     else:
         selected_bdf = canonical_bdf(selected_bdf)
@@ -184,8 +184,8 @@ def validate_torch(torch, gpu):
     if any(not callable(getattr(torch.cuda, key, None)) for key in ("device_count", "get_device_properties", "get_device_name", "device")):
         raise BenchmarkError("Torch must expose CUDA device enumeration and device contexts")
     count = torch.cuda.device_count()
-    if type(count) is not int or not 1 <= count <= 2:
-        raise BenchmarkError("Expected one or two visible Torch CUDA devices")
+    if type(count) is not int or not 1 <= count <= 16:
+        raise BenchmarkError("Expected one to sixteen visible Torch CUDA devices")
     visible = [(index, torch.cuda.get_device_properties(index)) for index in range(count)]
     identities = [canonical_uuid(getattr(props, "uuid", None)) for _, props in visible]
     if len(set(identities)) != len(identities):
@@ -305,7 +305,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--label", required=True, choices=("stock", "unlocked"), help="Operator label, not unlock proof")
     parser.add_argument("--output", required=True, type=Path, help="New result JSON; existing files are never overwritten")
-    parser.add_argument("--gpu", help="Full PCI BDF (e.g. 00000000:01:00.0); required with two installed GPUs")
+    parser.add_argument("--gpu", help="Full PCI BDF (e.g. 00000000:01:00.0); required with multiple installed GPUs")
     parser.add_argument("--n", type=int, default=4096)
     parser.add_argument("--warmup-seconds", type=float, default=2.0)
     parser.add_argument("--samples", type=int, default=30)

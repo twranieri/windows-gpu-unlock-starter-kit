@@ -1,4 +1,4 @@
-Windows GPU Unlock Starter Kit 0.3.0
+Windows GPU Unlock Starter Kit 0.4.0
 Added 2026-10-30: guided Windows preparation, pinned source acquisition,
 native Windows firmware preparation, and before/after tensor-core benchmarking.
 
@@ -37,8 +37,9 @@ builds, and manual boot confirmation. The engine builds locally from the
 pinned source. NVIDIA-derived assets are generated locally and their license
 and notice are retained in the local build directory.
 
-The starter ZIP contains no upstream EFI executable, GPU firmware, VBIOS/PROM,
-Windows driver, CUDA DLL, raw diagnostic capture or machine-specific profile.
+The source ZIP contains no EFI executable. Neither ZIP contains GPU firmware,
+VBIOS/PROM, a Windows driver, CUDA DLL, raw diagnostic capture or generated
+machine-specific profile. The built ZIP contains the three verified bin/ files.
 Recipients obtain the pinned upstream sources locally. Those sources retain
 their own licenses, attribution, notices and change history. Firmware generation
 must retain its generated NVIDIA-LICENSE and upstream firmware NOTICE.
@@ -47,3 +48,11 @@ No upstream endorsement is claimed. A preparation check is not hardware
 compatibility approval. Exact reviewed capture, profile, asset and actual-input host-test gates decide
 whether a local USB package can be built. Physical dual-card behavior remains
 unverified.
+
+2026-12-05 universal integration: expanded bounded target arrays, node/fleet tools,
+evidence index and permanent hash-pinned firmware input transport.
+The optional bin/ directory contains builds of the pinned GPL engine plus
+rtx/engine.patch. Source, licenses and provenance are available through
+rtx/engine.json and the patched-source build path. No NVIDIA firmware is
+included in either distribution archive. External hardware reports remain
+attributed to their authors; this integration does not imply endorsement.
