@@ -11,6 +11,7 @@ $targets=@(
     [pscustomobject]@{Bdf='0000:01:00.0';Device='2206';Subsystem='38901462';Family='ga102';MemoryMiB=10240},
     [pscustomobject]@{Bdf='0000:04:00.0';Device='2783';Subsystem='41001458';Family='ad102';MemoryMiB=12288}
 )
+$targets+=@(foreach($bus in 5..18){[pscustomobject]@{Bdf=('0000:{0:x2}:00.0' -f $bus);Device='2204';Subsystem='147d10de';Family='ga102';MemoryMiB=24576}})
 $engine=@{SourceCommit=('0'*40);PatchSha256=('0'*64)}
 foreach($relative in @(Get-RtxPackagePaths $targets)) {
     [IO.File]::WriteAllText((Join-Path $package $relative),$relative)
@@ -34,9 +35,9 @@ try {
     Assert-Refused {Publish-RtxUnlock $usb $package $receipt} 'Missing probe boot authorized staging.'
     $log=Join-Path $usb 'loader.log'
     $handoff='CHAIN: StartImage -> handing control to the OS loader'
-    [IO.File]::WriteAllText($log,"KIT-PROBE: $('1'*32) matched 2`n$handoff`n")
+    [IO.File]::WriteAllText($log,"KIT-PROBE: $('1'*32) matched 16`n$handoff`n")
     Assert-Refused {Publish-RtxUnlock $usb $package $receipt} 'Stale probe authorized staging.'
-    [IO.File]::WriteAllText($log,"[1ms] INFO : loader: KIT-PROBE: $($receipt.Nonce) matched 2`n$handoff`n")
+    [IO.File]::WriteAllText($log,"[1ms] INFO : loader: KIT-PROBE: $($receipt.Nonce) matched 16`n$handoff`n")
     $armed=Join-Path $usb 'i_know_what_i_am_doing.txt'
     [IO.File]::WriteAllText($armed,'5')
     Assert-Refused {Publish-RtxUnlock $usb $package $receipt} 'An automatic unlock marker was accepted.'
