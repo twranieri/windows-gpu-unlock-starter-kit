@@ -31,6 +31,23 @@ function Assert-RtxEngineCheckout([string]$Engine,$Manifest,[string]$Patch) {
     if($index -cmatch '(^|\x00)[a-zS] '){throw 'RTX source index has hidden or skipped changes.'}
 }
 
+function Get-RtxPrebuiltTools([string]$KitRoot,$Manifest) {
+    $directory=Join-Path $KitRoot 'bin'
+    if(!(Test-Path -LiteralPath $directory)){return $null}
+    Assert-UDOrdinaryPath $directory Directory
+    if(!$Manifest.Prebuilt -or $Manifest.Prebuilt.PatchSha256 -cne $Manifest.PatchSha256){throw 'Prebuilt source provenance does not match the current engine patch.'}
+    $tools=@{}
+    foreach($name in @('Probe.EFI','Unlock.EFI','assets.exe')) {
+        $entry=@($Manifest.Prebuilt.Files | Where-Object Path -CEQ $name)
+        $path=Join-Path $directory $name
+        Assert-UDOrdinaryPath $path File
+        if($entry.Count -ne 1 -or $entry[0].Sha256 -cnotmatch '^[0-9a-f]{64}$' -or
+           (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant() -cne $entry[0].Sha256){throw "Prebuilt artifact verification failed: $name"}
+        $tools[$name]=$path
+    }
+    return $tools
+}
+
 function New-RtxPackage {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string]$KitRoot,[Parameter(Mandatory)][string]$WorkDirectory,
@@ -45,7 +62,7 @@ function New-RtxPackage {
         throw 'RTX build requires a local work folder on a fixed drive.'
     }
     if($work.IndexOfAny([char[]]'[]*?') -ge 0){throw 'Choose a work path without wildcard characters.'}
-    if($Targets.Count -lt 1 -or $Targets.Count -gt 2){throw 'RTX build requires one or two exact target profiles.'}
+    if($Targets.Count -lt 1 -or $Targets.Count -gt 16){throw 'RTX build requires one to sixteen exact target profiles.'}
     $bdfs=[Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
     $families=@(foreach($target in $Targets) {
         if($target.Bdf -cnotmatch '\A[0-9a-f]{4}:[0-9a-f]{2}:[01][0-9a-f]\.[0-7]\z' -or
@@ -63,9 +80,12 @@ function New-RtxPackage {
     $manifestPath=Join-Path $KitRoot 'rtx/engine.json'
     $manifestHash=(Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash
     $patch=Join-Path $KitRoot 'rtx/engine.patch'
-    $cargoExe=(Get-Command -Name $Cargo -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-    $cargoVersion=@(& $cargoExe --version)
-    if($LASTEXITCODE -ne 0 -or $cargoVersion.Count -ne 1 -or $cargoVersion[0] -cnotmatch '^cargo 1\.95\.0(?:\s|$)'){throw 'Use Cargo 1.95.0 with the Windows and x86_64-unknown-uefi targets installed.'}
+    $prebuilt=Get-RtxPrebuiltTools $KitRoot $manifest
+    if(!$prebuilt) {
+        $cargoExe=(Get-Command -Name $Cargo -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
+        $cargoVersion=@(& $cargoExe --version)
+        if($LASTEXITCODE -ne 0 -or $cargoVersion.Count -ne 1 -or $cargoVersion[0] -cnotmatch '^cargo 1\.95\.0(?:\s|$)'){throw 'Use the built kit, or Cargo 1.95.0 with the Windows and x86_64-unknown-uefi targets installed.'}
+    }
     $ancestor=$work
     while(!(Test-Path -LiteralPath $ancestor)){$ancestor=[IO.Path]::GetDirectoryName($ancestor)}
     Assert-UDOrdinaryPath $ancestor Directory
@@ -93,7 +113,7 @@ function New-RtxPackage {
         Assert-UDOrdinaryPath $Inputs Directory
         $pins=[ordered]@{
             'NVIDIA-kernel-module-source-610.43.03.tar.xz'='7e118923c7a23edc36114d63273a46e3e04e9af98695a42203e7ac2dfe9fc1dc'
-            'nvidia-utils-610.43.03-1-x86_64_v3.pkg.tar.zst'='e17e7c92eeffa178b0fe1f40eb17a47095f8fc3ce4a77bf115cf5bd5a4df86e9'
+            'nvidia-utils-610.43.03-1-x86_64.pkg.tar.zst'='c3367ff68632ac7daf6ca50ef7cbdd1cb5d09f7fe0b26125b312c73e52a34cf4'
         }
         foreach($name in $pins.Keys) {
             $file=Join-Path $Inputs $name
@@ -110,6 +130,9 @@ function New-RtxPackage {
     Assert-UDOrdinaryPath $targetDir NewDirectory
     [void][IO.Directory]::CreateDirectory($targetDir)
     try {
+        if($prebuilt) {
+            foreach($name in @('Probe.EFI','Unlock.EFI')){Copy-Item -LiteralPath $prebuilt[$name] -Destination (Join-Path $package $name) -ErrorAction Stop}
+        } else {
         Push-Location -LiteralPath $engine
         try {
             & $cargoExe build --locked --release --target-dir $targetDir --target x86_64-pc-windows-msvc -p assets | Out-Host
@@ -123,11 +146,12 @@ function New-RtxPackage {
                 Copy-Item -LiteralPath $image -Destination (Join-Path $package $mode.File) -ErrorAction Stop
             }
         } finally {Pop-Location}
+        }
         $probeHash=(Get-FileHash -LiteralPath (Join-Path $package 'Probe.EFI') -Algorithm SHA256).Hash
         $unlockHash=(Get-FileHash -LiteralPath (Join-Path $package 'Unlock.EFI') -Algorithm SHA256).Hash
         if($probeHash -ceq $unlockHash){throw 'RTX probe and unlock EFI outputs must be distinct.'}
         Assert-RtxEngineCheckout $engine $manifest $patch
-        $assetsExe=Join-Path $targetDir 'x86_64-pc-windows-msvc/release/assets.exe'
+        $assetsExe=if($prebuilt){$prebuilt['assets.exe']}else{Join-Path $targetDir 'x86_64-pc-windows-msvc/release/assets.exe'}
         Assert-UDOrdinaryPath $assetsExe File
         $maker=Join-Path $engine 'release/make-usbroot.ps1'
         Assert-UDOrdinaryPath $maker File

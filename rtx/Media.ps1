@@ -14,7 +14,7 @@ function Get-RtxPackagePaths($Targets) {
 }
 
 function Get-RtxTargetRows($Targets) {
-    if(@($Targets).Count -notin @(1,2)){throw 'An exact one- or two-card NVIDIA inventory is required.'}
+    if((@($Targets).Count -lt 1 -or @($Targets).Count -gt 16)){throw 'An exact one- to sixteen-card NVIDIA inventory is required.'}
     $seen=@{}
     foreach($card in @($Targets | Sort-Object Bdf)) {
         if($card.Bdf -cnotmatch '^[0-9a-f]{4}:[0-9a-f]{2}:[0-9a-f]{2}\.[0-7]$' -or
@@ -120,7 +120,7 @@ function Publish-RtxProbe([string]$Usb,[string]$Package,$Receipt) {
     $targetPath=Join-Path $Usb 'kit-targets.txt'
     if(Test-Path -LiteralPath $targetPath) {
         $target=Get-RtxMediaFile $targetPath
-        if($target.Length -gt 256 -or [IO.File]::ReadAllText($target.FullName) -cne (Get-RtxTargetFile $Receipt)) {
+        if($target.Length -gt 489 -or [IO.File]::ReadAllText($target.FullName) -cne (Get-RtxTargetFile $Receipt)) {
             throw 'The USB already has a target list from a different package.'
         }
     } elseif(Test-Path -LiteralPath (Join-Path $Usb 'loader.log')) {throw 'Choose a fresh dedicated USB for this package.'}
@@ -158,7 +158,7 @@ function Assert-RtxProbeBoot([string]$Usb,$Receipt) {
         throw 'An interrupted staging file differs from this package.'
     }
     $target=Get-RtxMediaFile (Join-Path $Usb 'kit-targets.txt')
-    if($target.Length -gt 256 -or [IO.File]::ReadAllText($target.FullName) -cne (Get-RtxTargetFile $Receipt)) {
+    if($target.Length -gt 489 -or [IO.File]::ReadAllText($target.FullName) -cne (Get-RtxTargetFile $Receipt)) {
         throw 'The USB target list does not match this build. Stage the read-only probe on a dedicated volume.'
     }
     if((Get-RtxMediaHash (Join-Path $boot 'BOOTX64.EFI')) -cne ($Receipt.Files | Where-Object Path -CEQ 'Probe.EFI').Sha256) {
