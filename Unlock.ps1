@@ -2,8 +2,8 @@
 #Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidateSet('Check','Build','Probe','StageUnlock','Inventory','Stock','Unlocked','Compare')]
-    [string]$Action='Check',
+    [ValidateSet('Setup','Check','Build','Probe','StageUnlock','Inventory','Stock','Unlocked','Compare')]
+    [string]$Action='Setup',
     [ValidatePattern('^[D-Zd-z]$')][string]$Drive,
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')][string]$Node=$env:COMPUTERNAME,
     [string]$WorkDirectory,
@@ -13,10 +13,20 @@ param(
     [string]$Output,
     [string]$Before,
     [string]$After,
-    [switch]$Execute
+    [switch]$Execute,
+    [switch]$Plan
 )
 $ErrorActionPreference='Stop'
 if(!$Node){$Node='local-node'}
+if($Action -ceq 'Setup') {
+    $parameters=@{Node=$Node;Cargo=$Cargo;Plan=$Plan}
+    if($WorkDirectory){$parameters.WorkDirectory=$WorkDirectory}
+    if($Drive){$parameters.Drive=$Drive}
+    if($Inputs){$parameters.Inputs=$Inputs}
+    & (Join-Path $PSScriptRoot 'rtx/Setup.ps1') @parameters
+    return
+}
+if($Plan){throw '-Plan is supported by guided Setup only; other actions retain their existing -Execute behavior.'}
 if(!$WorkDirectory){$WorkDirectory=Join-Path $PSScriptRoot ('.local/nodes/'+$Node)}
 if($Action -in @('Check','Build','Probe','StageUnlock')) {
     $parameters=@{Action=$Action;WorkDirectory=$WorkDirectory;Cargo=$Cargo;Execute=$Execute}

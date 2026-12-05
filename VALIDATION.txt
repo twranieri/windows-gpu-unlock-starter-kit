@@ -1,3 +1,7 @@
+Guided setup update — 2026-12-05
+
+53 additional assertions passed under Windows PowerShell 5.1 and PowerShell 7. They exercise complete 1/2/16-card guided journeys, package reuse, same-boot refusal, stale probe/unlock logs, USB identity/letter changes, per-card failures, package/state tampering, blocked prerequisites, cancellation and no-write planning. Hardware queries, elevation and shutdown are mocked or forbidden. The actual default launcher entry preserves explicit node/work/plan parameters through engine import. No new hardware boot or security-setting change was performed. EFI binaries and engine patch are unchanged from the published v0.4.0 build.
+
 Universal kit v0.4.0 — validation record, 2026-12-05
 
 Current integration checks:

@@ -1,10 +1,10 @@
 # Windows GPU Unlock Starter Kit
 
-**v0.4.0 universal experimental build** supports the complete 73-ID RTX 30/40 catalog, 1–16 cards per node, mixed GPU arrays, and multi-node workflows. `Unlock.ps1` keeps the original Check → Build → Probe → StageUnlock sequence. The built kit includes verified loaders and the asset tool; firmware is generated locally.
+**v0.4.0 universal experimental build** supports the complete 73-ID RTX 30/40 catalog, 1–16 cards per node, mixed GPU arrays, and multi-node workflows. Double-click `Start-Unlock.cmd` for guided setup that detects this PC, builds/reuses its package, selects a USB and resumes after each boot. The manual Check → Build → Probe → StageUnlock commands remain available. The built kit includes verified loaders and the asset tool; firmware is generated locally.
 
 Start with the [simple universal setup](docs/UNIVERSAL-QUICKSTART.md). [Published unlock evidence for all catalog entries](docs/UNLOCK-EVIDENCE.md) · [Machine-readable evidence](unlock-evidence.json) · [Fleet configuration example](fleet.example.json).
 
-[Download the v0.4.0 built kit](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.4.0/gpu-unlock-universal-v0.4.0-built.zip) · [Source ZIP](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.4.0/gpu-unlock-universal-v0.4.0-source.zip) · [Checksums](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.4.0/SHA256SUMS.txt) · [Full setup instructions](docs/UNIVERSAL-QUICKSTART.md) · [Experimental release](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/tag/v0.4.0)
+[Download the v0.4.0 built kit](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.4.0/gpu-unlock-universal-v0.4.0-guided-built.zip) · [Source ZIP](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.4.0/gpu-unlock-universal-v0.4.0-guided-source.zip) · [Checksums](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/download/v0.4.0/GUIDED-SHA256SUMS.txt) · [Full setup instructions](docs/UNIVERSAL-QUICKSTART.md) · [Experimental release](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/tag/v0.4.0)
 
 [Setup](docs/UNIVERSAL-QUICKSTART.md) · [GPU compatibility](#gpu-compatibility) · [Benchmarks and results](#measure-each-physical-card) · [Recovery and driver updates](#recovery-and-driver-updates) · [Validation and source](#validation-and-source)
 

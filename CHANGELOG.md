@@ -1,3 +1,12 @@
+# v0.4.0 guided setup update — 2026-12-05
+
+- Add Start-Unlock.cmd and default interactive Unlock.ps1 setup.
+- Detect per-node cards, reuse/build the matching package and bind progress to machine/card/USB identities.
+- Guide and resume both USB boots, retaining the production probe gate and explicit firmware confirmation.
+- Detect stale logs and display per-card EFI outcomes without claiming Windows-side retention.
+- Keep original release assets intact; add separately named guided ZIPs and checksums. EFI binaries are unchanged.
+- Add 53 host-only wizard assertions for single, mixed and sixteen-card journeys, tampering, cancellation and resume behavior.
+
 # v0.4.0 — 2026-12-05
 
 - Extended the Rust target-manifest contract, Windows inventory, media checks and UUID benchmarks to 1–16 GPUs per node.
