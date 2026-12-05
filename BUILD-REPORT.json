@@ -88,5 +88,14 @@
   },
   "maximum_gpus_per_node": 16,
   "catalog_device_count": 73,
-  "generated_firmware_distributed": false
+  "generated_firmware_distributed": false,
+  "guided_setup": {
+    "revision": 1,
+    "base_commit": "b96c46dee651b4dd3d4591703402fb6dcbadcd40",
+    "powershell_assertions": 53,
+    "efi_binaries_changed": false,
+    "physical_boot_tested": false,
+    "windows_powershell_5_1_tested": true,
+    "powershell_7_tested": true
+  }
 }

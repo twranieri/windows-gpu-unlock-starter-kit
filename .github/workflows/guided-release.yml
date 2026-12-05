@@ -1,0 +1,61 @@
+name: Publish v0.4.0 guided setup
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/guided-release.yml
+      - rtx/Setup.ps1
+      - Start-Unlock.cmd
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-v0.4.0-guided
+  cancel-in-progress: false
+jobs:
+  guided:
+    if: github.repository == 'twranieri/windows-gpu-unlock-starter-kit'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.14'
+      - name: Verify all setup and existing contracts
+        shell: pwsh
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          if ($LASTEXITCODE -ne 0) { throw 'Python tests failed.' }
+          foreach ($test in @('test_runner.ps1','test_runner_dual.ps1','test_dual_source.ps1','test_rtx_inventory.ps1','test_rtx_media.ps1','test_rtx_prebuilt.ps1','test_rtx_setup.ps1')) {
+            & pwsh -NoProfile -File (Join-Path tests $test)
+            if ($LASTEXITCODE -ne 0) { throw "PowerShell tests failed: $test" }
+          }
+          & "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File tests/test_rtx_setup.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'Windows PowerShell 5.1 guided setup tests failed.' }
+      - name: Package the guided update
+        shell: pwsh
+        run: |
+          python tools/package_release.py --output-directory guided-assets --variant guided
+          if ($LASTEXITCODE -ne 0) { throw 'Packaging failed.' }
+          Copy-Item -LiteralPath docs/UNIVERSAL-QUICKSTART.md -Destination guided-assets/SETUP-v0.4.0-guided.md
+          Get-ChildItem -LiteralPath guided-assets -File | Sort-Object Name | ForEach-Object {
+            (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + $_.Name
+          } | Set-Content -LiteralPath guided-assets/GUIDED-SHA256SUMS.txt -Encoding ascii
+      - name: Add guided assets without replacing the original release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $release = (& gh release view v0.4.0 --repo $env:GITHUB_REPOSITORY --json body,isDraft,assets) | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $release.isDraft) { throw 'The published v0.4.0 release is required.' }
+          $files = @(Get-ChildItem -LiteralPath guided-assets -File | ForEach-Object FullName)
+          if ($files.Count -ne 6) { throw 'Expected six guided assets.' }
+          foreach ($file in $files) {
+            if ([IO.Path]::GetFileName($file) -in @($release.assets.name)) { throw 'A guided asset already exists; nothing will be replaced.' }
+          }
+          & gh release upload v0.4.0 @files --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Guided asset upload failed.' }
+          $addition = "`n`n## Guided setup update`n`nDownload **gpu-unlock-universal-v0.4.0-guided-built.zip** and **SETUP-v0.4.0-guided.md** from the assets below. Extract into a fresh folder, double-click **Start-Unlock.cmd**, and reopen the same launcher after each USB boot. The launcher detects this node's cards, reuses/builds its package, remembers the USB, and presents per-card EFI log results. Manual boot-menu selection and firmware confirmation remain required. No boot/security settings are changed automatically.`n`nGuided source commit: $env:GITHUB_SHA. Original v0.4.0 ZIPs and their checksums remain unchanged. The EFI binaries are unchanged; this update adds Windows-side orchestration."
+          [IO.File]::WriteAllText((Join-Path $pwd 'guided-notes.md'),($release.body+$addition),[Text.UTF8Encoding]::new($false))
+          & gh release edit v0.4.0 --repo $env:GITHUB_REPOSITORY --notes-file guided-notes.md
+          if ($LASTEXITCODE -ne 0) { throw 'Release notes update failed.' }
