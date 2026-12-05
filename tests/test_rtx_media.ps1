@@ -2,6 +2,75 @@
 # Uses ordinary temp folders and placeholder bytes. No real USB, EFI or GPU access.
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot '../rtx/Media.ps1')
+& {
+    $setupVolume=[pscustomobject]@{DriveLetter='P';UniqueId='setup-volume'}
+    $targetVolume=[pscustomobject]@{DriveLetter='E';UniqueId='target-volume';Size=16GB;FileSystem='FAT32'}
+    $targetPart=[pscustomobject]@{DriveLetter='E';DiskNumber=9;PartitionNumber=1;IsSystem=$false;IsBoot=$false}
+    $otherPart=[pscustomobject]@{DiskNumber=0;PartitionNumber=1}
+    $setupParts=@([pscustomobject]@{DiskNumber=9;PartitionNumber=2})
+    $targetDisk=[pscustomobject]@{Number=9;BusType='USB';UniqueId='media-id';Path='media-path';IsSystem=$false;IsBoot=$false}
+    $otherDisk=[pscustomobject]@{Number=0;BusType='NVMe';UniqueId='kit-id';Path='kit-path'}
+    $swapVolume=$false
+    function Get-Volume($DriveLetter,$FilePath) {
+        if($FilePath) {
+            if($FilePath -ine (Split-Path -Parent $PSScriptRoot)){throw 'Wrong kit location.'}
+            return $setupVolume
+        }
+        if($DriveLetter -ine 'E'){throw 'Unexpected target letter.'}
+        if($swapVolume -and (++$script:fixtureRead -eq 2)){return [pscustomobject]@{DriveLetter='E';UniqueId='replacement'}}
+        return $targetVolume
+    }
+    function Get-Partition($Volume) {
+        if($Volume -eq $setupVolume){return $setupParts}
+        if($Volume -eq $targetVolume){return $targetPart}
+        throw 'Unexpected lookup without the selected volume.'
+    }
+    function Get-Disk($Partition) {
+        if($Partition.DiskNumber -eq 9){return $targetDisk}
+        if($Partition.DiskNumber -eq 0){return $otherDisk}
+        throw 'Unexpected lookup without the selected partition.'
+    }
+    function Assert-SourceRefused([string]$Expected) {
+        $failure=$null
+        try {$null=Get-RtxUsbRoot 'E'} catch {$failure=$_.Exception.Message}
+        if($failure -notlike $Expected){throw "Expected source-media refusal ($Expected), got '$failure'."}
+    }
+    Assert-SourceRefused '*contains Setup*'  # P: and E: share one USB.
+    $setupVolume.DriveLetter='E'
+    Assert-SourceRefused '*contains Setup*'
+    $setupParts+= $otherPart
+    Assert-SourceRefused '*could not verify*'
+    $setupParts=@()
+    Assert-SourceRefused '*could not verify*'
+    $setupParts=@($otherPart)
+    foreach($bus in @('RAID','Storage Spaces','File Backed Virtual','Unknown','SCSI','unexpected')){
+        $otherDisk.BusType=$bus
+        Assert-SourceRefused '*could not verify*'
+    }
+    foreach($bus in @('NVMe','SATA','USB')){
+        $otherDisk.BusType=$bus
+        if((Get-RtxUsbRoot 'e') -cne 'E:\'){throw "Failed to resolve a separate USB with kit on $bus."}
+    }
+    $otherDisk.UniqueId=$targetDisk.UniqueId
+    Assert-SourceRefused '*contains Setup*'
+    $otherDisk.UniqueId=$null
+    $otherDisk.Path=$null
+    Assert-SourceRefused '*could not verify*'
+    $otherDisk.Path='kit-path'
+    $targetPart.DriveLetter='Z'
+    Assert-SourceRefused '*data volume*'
+    $targetPart.DriveLetter='E'
+    $swapVolume=$true
+    $script:fixtureRead=0
+    Assert-SourceRefused '*volume changed*'
+    $swapVolume=$false
+    $target=Get-RtxUsbTargetInfo 'e'
+    if($target.Letter -cne 'E' -or $target.FileSystem -cne 'FAT32' -or $target.SizeBytes -ne 16GB -or $target.DiskNumber -ne 9 -or
+       (Format-RtxUsbTargetInfo $target) -cne 'E: - Disk 9 - FAT32 - 16 GiB'){throw 'Unexpected target summary.'}
+    $targetVolume.Size=$null
+    $target=Get-RtxUsbTargetInfo 'E'
+    if($null -ne $target.SizeBytes -or (Format-RtxUsbTargetInfo $target) -cne 'E: - Disk 9 - FAT32'){throw 'Unknown size was displayed.'}
+}
 $root=Join-Path ([IO.Path]::GetTempPath()) ('rtx-media-test-'+[guid]::NewGuid().ToString('N'))
 $usb=Join-Path $root 'usb'
 $package=Join-Path $root 'package'

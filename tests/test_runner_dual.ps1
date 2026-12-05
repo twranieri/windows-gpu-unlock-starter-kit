@@ -2,6 +2,12 @@
 # Temporary synthetic source/logs and mock Git/pipeline only; no host inventory.
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot '../Start.ps1')
+# The dispatch fixtures use a synthetic removable target. No host storage calls.
+$script:RefuseFixtureDisk=$false
+function Get-RtxUsbRoot($Letter) {
+    if($script:RefuseFixtureDisk){throw 'The selected USB contains Setup.'}
+    return ($Letter+':\')
+}
 function Get-CimInstance {throw 'Real GPU inventory is forbidden in this test.'}
 $script:passed=0
 function Assert-True($Value,[string]$Message){if(!$Value){throw $Message};$script:passed++}
@@ -173,6 +179,10 @@ $global:LASTEXITCODE=0
     Assert-True ($checked.Status -eq 'PASS' -and $checked.Workflow -eq 'pair' -and $checked.SupportsPairWrite) ('Receipt-bound patched checkout refused: '+$checked.Detail)
     $config=(ReadyPair).Config;$config.Repo=$target;$config.SupportsProbeOnly=$true
     $global:UGDispatched=$null
+    $script:RefuseFixtureDisk=$true
+    Assert-Refused {Invoke-UGPipeline $config StageUnlock} 'The capture-based entry point dispatched to the Setup disk.'
+    Assert-True ($null -eq $global:UGDispatched) 'A protected drive reached the capture-based pipeline.'
+    $script:RefuseFixtureDisk=$false
     Invoke-UGPipeline $config StageUnlock
     Assert-True ($global:UGDispatched.Drive -eq 'Z' -and $global:UGDispatched.StageUnlock -and !$global:UGDispatched.ProbeOnly -and $global:UGDispatched.Assets -eq 'assets' -and $global:UGDispatched.VcVars -eq 'vcvars') 'Verified paired dispatch lost the existing pipeline contract.'
     $manifest.CanBuildGenericDualUnlock=$false;Save-SourceFixture
