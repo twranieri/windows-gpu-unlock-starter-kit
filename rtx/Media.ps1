@@ -89,16 +89,83 @@ function Get-RtxTargetFile($Receipt) {
     return ($rows -join "`n")+"`n"
 }
 
-function Get-RtxUsbRoot([string]$Letter) {
-    $part=Get-Partition -DriveLetter $Letter -ErrorAction Stop
-    $disk=Get-Disk -Number $part.DiskNumber -ErrorAction Stop
-    $volume=Get-Volume -DriveLetter $Letter -ErrorAction Stop
-    if($Letter -notmatch '^[D-Z]$' -or ($Letter+':') -eq $env:SystemDrive -or
-       $disk.BusType -ne 'USB' -or $volume.FileSystem -ne 'FAT32' -or
-       $part.IsSystem -or $part.IsBoot -or $disk.IsSystem -or $disk.IsBoot) {
-        throw 'Use an existing FAT32 USB data volume. System and boot disks are refused.'
+function Get-RtxVolumeDisk($Volume) {
+    $unresolved='Windows could not verify the physical disk associated with the volume.'
+    if([string]::IsNullOrWhiteSpace($Volume.UniqueId)){throw $unresolved}
+    $partitions=@(Get-Partition -Volume $Volume -ErrorAction Stop)
+    [uint32]$number=0
+    if($partitions.Count -ne 1 -or ![uint32]::TryParse([string]$partitions[0].DiskNumber,[ref]$number)){
+        throw $unresolved
     }
-    return ($Letter.ToUpperInvariant()+':\')
+    $partition=$partitions[0]
+    $disks=@(Get-Disk -Partition $partition -ErrorAction Stop)
+    if($disks.Count -ne 1){throw $unresolved}
+    $disk=$disks[0]
+    if($null -eq $disk.Number -or $disk.Number -ne $number -or
+       ([string]::IsNullOrWhiteSpace($disk.Path) -and [string]::IsNullOrWhiteSpace($disk.UniqueId))){
+        throw $unresolved
+    }
+    return [pscustomobject]@{Partition=$partition;Disk=$disk}
+}
+
+function Assert-RtxSeparateSetupDisk($TargetDisk) {
+    # Resolve the kit directory by its volume, including mounted folders.
+    $entry=Split-Path -Parent $PSScriptRoot
+    $unresolved='Windows could not verify that Setup and the selected USB are on separate physical disks.'
+    try {
+        $volumes=@(Get-Volume -FilePath $entry -ErrorAction Stop)
+        if($volumes.Count -ne 1){throw $unresolved}
+        $source=(Get-RtxVolumeDisk $volumes[0]).Disk
+        # RAID, Storage Spaces, virtual disks and generic SCSI can obscure the
+        # backing device. A different Windows disk number cannot rule it out.
+        if([string]$source.BusType -notin @('USB','NVMe','SATA','SAS','ATA','ATAPI','SD','MMC','UFS','1394')){throw $unresolved}
+        [uint32]$targetNumber=0
+        if(![uint32]::TryParse([string]$TargetDisk.Number,[ref]$targetNumber)){throw $unresolved}
+    } catch {throw $unresolved}
+    $compareId=![string]::IsNullOrWhiteSpace($source.UniqueId) -and ![string]::IsNullOrWhiteSpace($TargetDisk.UniqueId)
+    $comparePath=![string]::IsNullOrWhiteSpace($source.Path) -and ![string]::IsNullOrWhiteSpace($TargetDisk.Path)
+    if($targetNumber -eq $source.Number -or ($compareId -and $source.UniqueId -eq $TargetDisk.UniqueId) -or
+       ($comparePath -and $source.Path -eq $TargetDisk.Path)){
+        throw 'The selected USB contains Setup. Select a different physical disk.'
+    }
+    if(!$compareId -and !$comparePath){throw $unresolved}
+}
+
+function Get-RtxUsbTargetInfo([string]$Letter) {
+    $ineligible='Use an existing FAT32 USB data volume. System and boot disks are refused.'
+    if($Letter -notmatch '^[D-Z]$' -or ($Letter+':') -eq $env:SystemDrive){throw $ineligible}
+    $volumes=@(Get-Volume -DriveLetter $Letter -ErrorAction Stop)
+    if($volumes.Count -ne 1 -or [string]$volumes[0].DriveLetter -ine $Letter){throw 'The USB volume is missing or ambiguous.'}
+    $volume=$volumes[0]
+    if($volume.FileSystem -ine 'FAT32'){throw $ineligible}
+    $mapping=Get-RtxVolumeDisk $volume
+    $part=$mapping.Partition
+    $disk=$mapping.Disk
+    if([string]$part.DriveLetter -ine $Letter -or $disk.BusType -ne 'USB'){throw $ineligible}
+    foreach($item in @($part,$disk)){
+        if($item.IsSystem -isnot [bool] -or $item.IsBoot -isnot [bool] -or $item.IsSystem -or $item.IsBoot){throw $ineligible}
+    }
+    Assert-RtxSeparateSetupDisk $disk
+    # The drive letter can be reassigned while the storage objects are resolved.
+    $current=@(Get-Volume -DriveLetter $Letter -ErrorAction Stop)
+    if($current.Count -ne 1 -or [string]$current[0].DriveLetter -ine $Letter -or $current[0].UniqueId -ine $volume.UniqueId){
+        throw 'The selected USB volume changed. Select it again.'
+    }
+    [uint64]$size=0
+    $sizeBytes=if([uint64]::TryParse([string]$volume.Size,[ref]$size) -and $size -gt 0){$size}
+    return [pscustomobject]@{Letter=$Letter.ToUpperInvariant();DiskNumber=[uint32]$disk.Number;SizeBytes=$sizeBytes;FileSystem=[string]$volume.FileSystem}
+}
+
+function Format-RtxUsbTargetInfo($Target) {
+    $text='{0}: - Disk {1} - {2}' -f $Target.Letter,$Target.DiskNumber,$Target.FileSystem
+    if($null -ne $Target.SizeBytes){$text+=' - {0:0.##} GiB' -f ($Target.SizeBytes / 1GB)}
+    return $text
+}
+
+function Get-RtxUsbRoot([string]$Letter) {
+    $target=Get-RtxUsbTargetInfo $Letter
+    Write-Host ('Verified target USB: ' + (Format-RtxUsbTargetInfo $target))
+    return ($target.Letter+':\')
 }
 
 function Assert-RtxUsbEntries([string]$Root,[string[]]$Allowed) {
