@@ -1,8 +1,24 @@
 # Universal RTX 30/40 kit v0.4.0
 
-Use `Unlock.ps1` on each Windows PC. It detects all installed NVIDIA cards and uses the RTX 30/40 catalogs, including Ti, SUPER, OEM and laptop variants. Arrays can contain 1–16 cards in any Ampere/Ada mix. The Ada-based RTX 3050 A Laptop selects Ada assets.
+Double-click **Start-Unlock.cmd** on each Windows PC. It detects all installed NVIDIA cards and uses the RTX 30/40 catalogs, including Ti, SUPER, OEM and laptop variants. Arrays can contain 1–16 cards in any Ampere/Ada mix. The Ada-based RTX 3050 A Laptop selects Ada assets.
 
 The built ZIP includes hash-verified read-only and transaction EFI loaders and the asset-generation tool. You need Git, Windows PowerShell 5.1 or PowerShell 7, and Internet access for the pinned source and NVIDIA inputs. Rust and Visual Studio are needed only when rebuilding the source-only ZIP. Python and a suitable CUDA-enabled PyTorch environment are needed for benchmarks and fleet tools.
+
+## One launcher for the complete setup
+
+1. Extract the **guided-built ZIP** into a fresh local folder. Keep the extracted folder on this PC.
+2. Double-click **Start-Unlock.cmd**. Accept the normal administrator elevation prompt for this launcher.
+3. The launcher lists every detected card, checks prerequisites, and reuses a verified matching package or prepares the right package automatically. Single cards and mixed arrays use the same flow.
+4. Choose/confirm the dedicated FAT32 USB when asked. If no suitable USB is connected, insert one and reopen the launcher; the built package is retained. No drive is formatted.
+5. Follow its probe-boot instructions. It can shut down after you explicitly type `SHUTDOWN`; otherwise exit and shut down yourself. Choose the UEFI USB in the motherboard boot menu.
+6. When Windows returns, reopen **the same Start-Unlock.cmd**. It recognizes the original USB even if its letter changed, validates the probe log, and asks to stage the unlock. Then follow the second USB-boot instructions and press Space or Enter at the firmware prompt.
+7. Reopen the launcher after Windows returns again. It displays EFI results for each card and stops for review if any card is incomplete or failed. EFI log checks do not prove Windows-side retention; optional benchmarks follow below.
+
+No action switches or Python environment are needed for guided USB setup. Git is still required for the pinned source. If Git, boot prerequisites or script execution policy are missing, the launcher explains what must be resolved and stops. It does not install software, weaken security settings, change boot order or reboot without an explicit shutdown choice.
+
+Setup state stays local and is bound to this Windows installation, card set and USB identity. Reopen the same extracted folder on the same PC. A copied/foreign state, changed package or wrong USB is refused. A changed card set gets a separate automatic work folder, retaining prior packages. Existing verified manual packages are reused when compatible.
+
+From PowerShell, `./Unlock.ps1` starts the same guide. `./Unlock.ps1 -Action Setup -Plan` inspects readiness and saved progress without building, staging, prompting for elevation or writing state. The manual steps below are still available for scripting and fleet use.
 
 ## Prerequisites and extraction
 
@@ -14,8 +30,8 @@ The built ZIP includes hash-verified read-only and transaction EFI loaders and t
 Download the built ZIP, its `.sha256` file and the release setup guide from the [v0.4.0 release](https://github.com/twranieri/windows-gpu-unlock-starter-kit/releases/tag/v0.4.0). In the download directory:
 
 ```powershell
-Get-FileHash .\gpu-unlock-universal-v0.4.0-built.zip -Algorithm SHA256
-Get-Content .\gpu-unlock-universal-v0.4.0-built.zip.sha256
+Get-FileHash .\gpu-unlock-universal-v0.4.0-guided-built.zip -Algorithm SHA256
+Get-Content .\gpu-unlock-universal-v0.4.0-guided-built.zip.sha256
 ```
 
 Compare the hash values, then extract into a fresh local folder such as `C:\GPU-Unlock`. Open administrator PowerShell in the extracted `gpu-unlock-starter-kit` folder containing `Unlock.ps1`. If Windows has blocked the downloaded ZIP, use its Properties → Unblock before extracting. If execution policy or an organization policy prevents scripts, resolve that policy appropriately; the kit does not bypass it.
