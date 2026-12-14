@@ -2,11 +2,15 @@
 # Download pinned public source into new local directories. Never runs a build.
 [CmdletBinding()]
 param(
-    [string]$Destination = $PSScriptRoot,
+    [string]$Destination,
     [switch]$Execute,
-    [switch]$DualGpu
+    [switch]$DualGpu,
+    [switch]$Original3090
 )
 $ErrorActionPreference = 'Stop'
+if ($Original3090 -and $DualGpu) { throw 'Choose either -Original3090 or -DualGpu.' }
+# Windows PowerShell 5.1 can bind -File defaults before setting PSScriptRoot.
+if (!$PSBoundParameters.ContainsKey('Destination')) { $Destination = $PSScriptRoot }
 $repositories = @(
     @{ Name='Windows-GPU-UNLOCK'; Url='https://github.com/impacifist/Windows-GPU-UNLOCK.git'; Commit='75071aa134616c3d65ad315e0cf2810bf34b191b' },
     @{ Name='gpu-unlock-firmware-source'; Url='https://github.com/Zagitta/gpu-unlock.git'; Commit='0ebdb1c6308b6a2072be5bf04513472942541956' }
@@ -19,7 +23,7 @@ if ((Get-Item -LiteralPath $destinationPath -Force).Attributes -band [IO.FileAtt
     throw 'Choose a normal local folder, not a reparse point.'
 }
 $usePaired=[bool]$DualGpu
-if(!$usePaired) {
+if(!$usePaired -and !$Original3090) {
     $manifestPath=Join-Path $PSScriptRoot 'experimental/dual-gpu/source.json'
     if(Test-Path -LiteralPath $manifestPath -PathType Leaf) {
         $capability=Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json

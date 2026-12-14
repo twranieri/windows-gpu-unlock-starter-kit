@@ -1,3 +1,10 @@
+# Original RTX 3090 workflow restored (unreleased)
+
+- Added a single-card menu and an explicit `-Original3090` switch for source selection and checks. The paired checkout can stay installed.
+- Kept the universal launcher, device catalogs, EFI binaries and original source revisions unchanged.
+- Fixed Windows PowerShell 5.1 script defaults and five-file manifest parsing, mixed-case action handling, and PowerShell 7 resume timestamps.
+- Replaced the retired download for fresh capture-based setups with the already pinned Arch archive. Verified original caches are still supported.
+
 # v0.4.0 guided setup update — 2026-12-05
 
 - Add Start-Unlock.cmd and default interactive Unlock.ps1 setup.

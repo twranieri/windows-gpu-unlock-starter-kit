@@ -1,5 +1,16 @@
 # Windows GPU Unlock Starter Kit
 
+## Choose a Windows launcher
+
+| Your setup | Open | Workflow |
+|---|---|---|
+| One RTX 3090 (PCI `10DE:2204`), original workflow | **[Start-3090.cmd](docs/RTX3090.md)** | v0.1.1 single-card source, two cold captures, local profile and 22 host checks |
+| RTX 30 or 40 series, including the 3090, or a mixed array | **[Start-Unlock.cmd](docs/UNIVERSAL-QUICKSTART.md)** | Universal guided setup for 73 device IDs and 1–16 cards |
+
+**For the original 3090 experience**, extract this revision to a fresh local folder. Open **Start-3090.cmd** and choose **1** for the pinned source. Reopen it and choose **2** for the read-only check. Use this same launcher throughout. The older v0.4.0 release ZIPs below predate the 3090 launcher.
+
+## Universal workflow
+
 **v0.4.0 universal experimental build** supports the complete 73-ID RTX 30/40 catalog, 1–16 cards per node, mixed GPU arrays, and multi-node workflows. Double-click `Start-Unlock.cmd` for guided setup that detects this PC, builds/reuses its package, selects a USB and resumes after each boot. The manual Check → Build → Probe → StageUnlock commands remain available. The built kit includes verified loaders and the asset tool; firmware is generated locally.
 
 Start with the [simple universal setup](docs/UNIVERSAL-QUICKSTART.md). [Published unlock evidence for all catalog entries](docs/UNLOCK-EVIDENCE.md) · [Machine-readable evidence](unlock-evidence.json) · [Fleet configuration example](fleet.example.json).

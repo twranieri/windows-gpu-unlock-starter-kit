@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import io
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -119,6 +120,45 @@ class PrepareAssetsTests(unittest.TestCase):
             assets.native_package_copy(source, work)
         self.assertEqual(result.read_bytes(), b"unrelated existing file")
         self.assertEqual(source.read_bytes(), b"synthetic package bytes")
+
+    def test_package_choice_preserves_old_cache_and_fails_on_corruption(self):
+        inputs = self.root / "inputs"
+        self.assertEqual(assets.package_pin(inputs), (assets.ARCH_NAME, assets.ARCH_SHA))
+        legacy = self.write("inputs/" + assets.CACHY_NAME, b"bad local cache")
+        self.assertEqual(assets.package_pin(inputs), (assets.CACHY_NAME, assets.CACHY_SHA))
+        with assets.package_tools(self.root, self.root, assets.CACHY_NAME) as tools:
+            self.assertEqual(tools, self.root / "firmware")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            assets.verify_file(legacy, assets.package_pin(inputs)[1])
+        with self.assertRaises(ValueError), assets.package_tools(self.root, self.root, "other"):
+            self.fail("Unexpected package accepted")
+
+    def test_arch_adapter_changes_only_the_package_pin_and_origin(self):
+        source = self.write("firmware/generate_v67.py",
+                            f'PACKAGE_SHA256 = "{assets.CACHY_SHA}"\r\n# fixture\r\n'.encode())
+        fetch = self.write("firmware/fetch_artifacts.py", b"# synthetic fetch\n")
+        manifest = {"source_artifacts": [{"filename": "fixture"}, {}, {
+            "filename": assets.CACHY_NAME, "sha256": assets.CACHY_SHA, "notice": {"sha256": "license"},
+            "firmware": [{"sha256": "same bytes"}], "version": "610.43.03-1"}]}
+        spec = self.write("firmware/artifacts-610.43.03.json", json.dumps(manifest).encode())
+        expected = f'PACKAGE_SHA256 = "{assets.ARCH_SHA}"\n# fixture\n'.encode()
+        original = source.read_bytes()
+        with mock.patch.object(assets, "ARCH_ADAPTER_SHA", hashlib.sha256(expected).hexdigest()), \
+             mock.patch.dict(assets.FIRMWARE_FILES, {"firmware/fetch_artifacts.py": assets.digest(fetch)}):
+            with assets.package_tools(self.root, self.root, assets.ARCH_NAME) as tools:
+                self.assertEqual((tools / source.name).read_bytes(), expected)
+                self.assertEqual((tools / fetch.name).read_bytes(), fetch.read_bytes())
+                changed = json.loads((tools / spec.name).read_text())
+                manifest["source_artifacts"][2].update(filename=assets.ARCH_NAME, sha256=assets.ARCH_SHA,
+                                                      architecture="x86_64", url=assets.ARCH_URL)
+                self.assertEqual(changed, manifest)
+            self.assertFalse(tools.exists())
+            self.assertEqual(source.read_bytes(), original)
+            self.assertEqual(json.loads(spec.read_text())["source_artifacts"][2]["sha256"], assets.CACHY_SHA)
+            source.write_bytes(original + b"# changed\n")
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"), \
+                 assets.package_tools(self.root, self.root, assets.ARCH_NAME):
+                self.fail("Changed generator accepted")
 
     def test_output_state_rejects_unknown_or_nonmatching_assets(self):
         output = self.root / "assets"

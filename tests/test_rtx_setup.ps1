@@ -45,7 +45,7 @@ function New-Case([int]$Count,[string]$Name) {
     $script:usb=@([pscustomobject]@{Letter='E';Root=$usbRoot;Label='SYNTHETIC';GiB=8;Identity=('b'*64)})
     $script:answers=[Collections.Generic.Queue[string]]::new()
     $script:guidance=[Collections.Generic.List[string]]::new()
-    $script:builds=0;$script:boot='boot-0';$script:problems=@();$script:inventoryError=$false
+    $script:builds=0;$script:boot='2026-12-01T08:15:30.1234560Z';$script:problems=@();$script:inventoryError=$false
 }
 function Run-Setup {
     Invoke-RtxSetup -KitRoot (Split-Path -Parent $PSScriptRoot) -NodeName 'test-node' -RequestedWork $script:work -CargoExe 'cargo' -PlanOnly $false
@@ -71,6 +71,14 @@ function Unlock-Log($receipt) {
     return ($lines -join "`n")+"`n"
 }
 try {
+    New-Case 1 'timestamp'
+    $reviewed='2026-12-01T09:15:30.0000000Z'
+    Save-RtxSetupState $script:work ([pscustomobject]@{Format=1;Machine='fixture';TargetKey='targets';
+        UsbIdentity='usb';Phase='Reviewed';Boot=$script:boot;ReviewedBoot=$reviewed})
+    $saved=Read-RtxSetupState $script:work 'fixture' 'targets'
+    Assert-Setup ($saved.Boot -is [string] -and $saved.Boot -ceq $script:boot) 'Boot timestamp changed after JSON round trip.'
+    Assert-Setup ($saved.ReviewedBoot -is [string] -and $saved.ReviewedBoot -ceq $reviewed) 'Review timestamp changed after JSON round trip.'
+
     foreach($count in @(1,2,16)) {
         New-Case $count "array-$count"
         $script:answers.Enqueue('Y');Run-Setup

@@ -4,13 +4,17 @@
 param(
     [ValidateSet('Check','Build','Probe','StageUnlock')][string]$Action='Check',
     [ValidatePattern('^[D-Zd-z]$')][string]$Drive,
-    [string]$WorkDirectory=(Join-Path $PSScriptRoot '.local/rtx'),
+    [string]$WorkDirectory,
     [string]$Cargo='cargo',
     [string]$Inputs,
     [switch]$Execute
 )
 
 $ErrorActionPreference='Stop'
+# Windows PowerShell 5.1 can bind -File parameters before setting PSScriptRoot.
+if (!$PSBoundParameters.ContainsKey('WorkDirectory')) {
+    $WorkDirectory = Join-Path $PSScriptRoot '.local/rtx'
+}
 . (Join-Path $PSScriptRoot 'rtx/Inventory.ps1')
 . (Join-Path $PSScriptRoot 'rtx/Build.ps1')
 . (Join-Path $PSScriptRoot 'rtx/Media.ps1')
@@ -38,14 +42,15 @@ function Get-RtxBootProblems {
     } catch { 'Could not verify Windows Fast Startup.' }
 }
 
-function Invoke-RtxKit([string]$KitRoot,[string]$SelectedAction,[string]$Letter,[string]$Work,
+function Invoke-RtxKit([string]$KitRoot,[ValidateSet('Check','Build','Probe','StageUnlock')][string]$SelectedAction,
+                       [string]$Letter,[string]$Work,
                        [string]$CargoExe,[string]$InputCache,[bool]$DoExecute) {
     $ErrorActionPreference='Stop'
     $targets=@(Get-RtxInventory)
     $targets | Select-Object Label,Bdf,Device,Subsystem,MemoryMiB,Family | Format-Table -AutoSize | Out-Host
     $workPath=[IO.Path]::GetFullPath($Work)
     $package=Join-Path $workPath 'package'
-    if($SelectedAction -ceq 'Check') {
+    if($SelectedAction -eq 'Check') {
         $problems=@(Get-RtxBootProblems)
         if($problems.Count){$problems | ForEach-Object {Write-Host ('Boot prerequisite: '+$_)}}
         else{Write-Host 'Windows boot prerequisites passed. CSM and GPU initialization still need a native UEFI probe.'}
@@ -57,7 +62,7 @@ function Invoke-RtxKit([string]$KitRoot,[string]$SelectedAction,[string]$Letter,
         return
     }
     $engine=Get-RtxEngineManifest $KitRoot
-    if($SelectedAction -ceq 'Build') {
+    if($SelectedAction -eq 'Build') {
         if(Test-Path -LiteralPath $package){throw 'A package already exists. Keep using it or choose a new -WorkDirectory.'}
         $built=New-RtxPackage -KitRoot $KitRoot -WorkDirectory $workPath -Targets $targets -Cargo $CargoExe -Inputs $InputCache
         $path=[IO.Path]::GetFullPath($built)
@@ -77,13 +82,13 @@ function Invoke-RtxKit([string]$KitRoot,[string]$SelectedAction,[string]$Letter,
     if($problems.Count){throw ($problems -join "`n")}
     $receipt=Get-RtxVerifiedPackage $package $targets $engine
     $usb=Get-RtxUsbRoot $Letter
-    if($SelectedAction -ceq 'Probe') {
+    if($SelectedAction -eq 'Probe') {
         Publish-RtxProbe $usb $package $receipt
         Write-Host 'Read-only probe staged. Fully power off and boot this USB once using the firmware boot menu. Return to Windows before StageUnlock.'
-    } else {
+    } elseif($SelectedAction -eq 'StageUnlock') {
         Publish-RtxUnlock $usb $package $receipt
         Write-Host 'Unlock loader staged. Fully power off, boot this USB once, and press Space or Enter to confirm. Review each card in loader.log after Windows returns.'
-    }
+    } else {throw 'Unrecognized RTX staging action.'}
 }
 
 if($MyInvocation.InvocationName -ne '.') {

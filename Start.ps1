@@ -7,7 +7,7 @@ param(
     [string]$Repo,
     [ValidatePattern('^[D-Zd-z]$')][string]$Drive,
     [string]$Assets,[string]$Python,[string]$Clang,[string]$LldLink,[string]$VcVars,
-    [string]$ReportPath,[switch]$Execute
+    [string]$ReportPath,[switch]$Execute,[switch]$Original3090,[switch]$PassThru
 )
 $script:UGPin='75071aa134616c3d65ad315e0cf2810bf34b191b'
 $script:UGKitRoot=$PSScriptRoot
@@ -24,12 +24,13 @@ function Test-UGUsb($Partition,$Disk,$Volume,$SystemDrive) {
         [string]$Disk.BusType -eq 'USB' -and [string]$Volume.FileSystem -eq 'FAT32' -and
         -not $Partition.IsSystem -and -not $Partition.IsBoot -and -not $Disk.IsBoot -and -not $Disk.IsSystem)
 }
-function Get-UGRepositoryCheck([string]$Path) {
+function Get-UGRepositoryCheck([string]$Path,[switch]$Original3090) {
     try {
         $pairedEntry=Join-Path $Path 'research/dual/new-machine.ps1'
         $receipt=Join-Path $Path '.git/windows-gpu-unlock-dual-source.json'
         if((Test-Path -LiteralPath $pairedEntry) -or (Test-Path -LiteralPath $receipt) -or
            [IO.Path]::GetFileName([IO.Path]::GetFullPath($Path)) -eq 'Windows-GPU-UNLOCK-dual-dev') {
+            if($Original3090){throw 'Original RTX 3090 requires the v0.1.1 single-card checkout. Run .\Get-Source.ps1 -Original3090 -Execute.'}
             return & {
                 param($CheckedPath,$SourceRoot)
                 . (Join-Path $SourceRoot 'Get-Source.ps1')
@@ -120,15 +121,25 @@ function Get-UGGpuAssessment($Inventory,$AcceptedIds,[switch]$AllowObservation) 
     return $check
 }
 
-function Get-UGDefaultRepository {
+function Get-UGDefaultRepository([switch]$Original3090) {
     $paired=Join-Path $script:UGKitRoot 'Windows-GPU-UNLOCK-dual-dev'
-    if(Test-Path -LiteralPath $paired -PathType Container){return $paired}
+    if(!$Original3090 -and (Test-Path -LiteralPath $paired -PathType Container)){return $paired}
     return Join-Path $script:UGKitRoot 'Windows-GPU-UNLOCK'
 }
-function Get-UGGpuCheck([string]$RepoPath,[switch]$AllowObservation) {
+function Get-UGGpuCheck([string]$RepoPath,[switch]$AllowObservation,[switch]$Original3090) {
     try {
         $ids=@(Get-UGCandidateIds $RepoPath)
         $inventory=@(Get-CimInstance -ClassName Win32_VideoController -Property Name,PNPDeviceID -ErrorAction Stop)
+        if($Original3090) {
+            # Intersect with the upstream envelope. Never add a candidate to it.
+            $ids=@($ids | Where-Object {$_ -ceq '220410de'})
+            $result=Get-UGGpuAssessment $inventory $ids
+            if($result.Status -eq 'UNKNOWN'){return $result}
+            if($result.Status -ne 'CANDIDATE' -or $result.TargetCount -ne 1) {
+                return New-UGCheck 'GPU preliminary identity' 'BLOCKED' 'Original mode requires exactly one NVIDIA display controller, an RTX 3090 (10DE:2204). Use Start-Unlock.cmd for other RTX 30/40 cards or arrays.'
+            }
+            return $result
+        }
         return Get-UGGpuAssessment $inventory $ids -AllowObservation:$AllowObservation
     } catch {return New-UGCheck 'GPU preliminary identity' 'UNKNOWN' 'Could not read the pinned candidate list or Windows PCI display inventory. No GPU compatibility approval is inferred.'}
 }
@@ -182,7 +193,9 @@ function Get-UGVcVars([string]$Given) {
 }
 function Get-UGAssetCheck([string]$RepoPath,[string]$AssetPath) {
     try {
-        $spec=@(Get-Content -LiteralPath (Join-Path $RepoPath 'unlock/assets.json') -Raw | ConvertFrom-Json)
+        # Windows PowerShell 5.1 emits a top-level JSON array as a single object.
+        $parsed=Get-Content -LiteralPath (Join-Path $RepoPath 'unlock/assets.json') -Raw | ConvertFrom-Json
+        $spec=@($parsed)
         if ($spec.Count -ne 5 -or @($spec.Name | Select-Object -Unique).Count -ne 5) {throw 'Unexpected asset manifest.'}
         foreach($item in $spec){
             if ([IO.Path]::GetFileName($item.Name) -ne $item.Name) {throw 'Invalid asset filename.'}
@@ -304,15 +317,21 @@ function Get-UGCaptureCount([string]$UsbLetter) {
 }
 function Get-UGReadiness($Options) {
     $checks=New-Object 'System.Collections.Generic.List[object]'
-    $selectedRepo=if($Options.Repo){$Options.Repo}else{Get-UGDefaultRepository}
+    $original=[bool]$Options.Original3090
+    $selectedRepo=if($Options.Repo){$Options.Repo}else{Get-UGDefaultRepository -Original3090:$original}
     $config=[ordered]@{Repo=[IO.Path]::GetFullPath($selectedRepo);Drive=$null;WindowsEspGuid=$null;Assets=$Options.Assets;Python=$null;Clang=$null;LldLink=$null;VcVars=$null;Workflow='legacy';TargetCount=0;PairWriteReady=$false;SupportsProbeOnly=$false;InventoryOnly=$false;SourceRevision=$script:UGPin}
     if (!$config.Assets){$config.Assets=Join-Path $config.Repo 'assets'}
-    $source=Get-UGRepositoryCheck $config.Repo;$checks.Add($source)
+    $source=Get-UGRepositoryCheck $config.Repo -Original3090:$original
+    if($original -and $source.Status -ne 'PASS'){
+        $source.Detail+=' Check the original source with .\Get-Source.ps1 -Original3090.'
+    }
+    $checks.Add($source)
     if($source.Workflow){$config.Workflow=$source.Workflow}
     if($source.SupportsPairWrite){$config.PairWriteReady=$true}
     if($source.Revision){$config.SourceRevision=$source.Revision}
     $config.SupportsProbeOnly=$source.Status -eq 'PASS' -and $source.Workflow -eq 'pair' -and $source.SupportsProbeOnly -eq $true
-    $gpu=Get-UGGpuCheck $config.Repo -AllowObservation:$config.SupportsProbeOnly;$checks.Add($gpu)
+    $gpu=Get-UGGpuCheck $config.Repo -AllowObservation:$config.SupportsProbeOnly -Original3090:$original
+    $checks.Add($gpu)
     if($Options.Action -eq 'Check'){$checks.Add((Get-UGDriverMemoryCheck))}
     $config.InventoryOnly=$gpu.Status -eq 'OBSERVE'
     if($gpu.TargetCount){$config.TargetCount=[int]$gpu.TargetCount}
@@ -448,8 +467,9 @@ function Invoke-UGMain($Options) {
         elseif(@($readiness.Checks | Where-Object {$_.Name -eq 'Existing probe evidence' -and $_.Status -eq 'BLOCKED'}).Count){Write-Host 'Check only: review the diagnostic refusal above. Do not repeat unchanged boots. After correcting the cause, an explicit Probe retry can prepare another diagnostic capture; it does not authorize an unlock.'}
         else{Write-Host "Check only: preparation checks allow a $next plan. GPU identity remains a candidate; no compatibility or unlock success is established."}
     }
+    if($Options.PassThru){return $decision}
 }
 if($MyInvocation.InvocationName -ne '.'){
-    $options=@{Action=$Action;Repo=$Repo;Drive=$Drive;Assets=$Assets;Python=$Python;Clang=$Clang;LldLink=$LldLink;VcVars=$VcVars;ReportPath=$ReportPath;Execute=$Execute}
+    $options=@{Action=$Action;Repo=$Repo;Drive=$Drive;Assets=$Assets;Python=$Python;Clang=$Clang;LldLink=$LldLink;VcVars=$VcVars;ReportPath=$ReportPath;Execute=$Execute;Original3090=$Original3090;PassThru=$PassThru}
     Invoke-UGMain $options
 }

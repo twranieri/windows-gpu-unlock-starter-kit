@@ -1,5 +1,7 @@
 # Universal RTX 30/40 kit v0.4.0
 
+For the original single RTX 3090 capture workflow in the updated kit, use [Start-3090.cmd](RTX3090.md). The steps below cover the universal workflow.
+
 Double-click **Start-Unlock.cmd** on each Windows PC. It detects all installed NVIDIA cards and uses the RTX 30/40 catalogs, including Ti, SUPER, OEM and laptop variants. Arrays can contain 1–16 cards in any Ampere/Ada mix. The Ada-based RTX 3050 A Laptop selects Ada assets.
 
 The built ZIP includes hash-verified read-only and transaction EFI loaders and the asset-generation tool. You need Git, Windows PowerShell 5.1 or PowerShell 7, and Internet access for the pinned source and NVIDIA inputs. Rust and Visual Studio are needed only when rebuilding the source-only ZIP. Python and a suitable CUDA-enabled PyTorch environment are needed for benchmarks and fleet tools.

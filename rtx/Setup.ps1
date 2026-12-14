@@ -45,6 +45,10 @@ function Read-RtxSetupState([string]$Work,[string]$Machine,[string]$TargetKey) {
     $item=Get-RtxMediaFile $path
     if($item.Length -gt 64KB){throw 'Setup state is too large.'}
     $state=Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json -ErrorAction Stop
+    # PowerShell 7 can deserialize ISO boot timestamps as DateTime. Match Get-RtxSetupBoot exactly.
+    foreach($field in 'Boot','ReviewedBoot') {
+        if($state.$field -is [datetime]){$state.$field=$state.$field.ToUniversalTime().ToString('o')}
+    }
     if($state.Format -ne 1 -or $state.Machine -cne $Machine -or $state.TargetKey -cne $TargetKey -or
        $state.Phase -cnotin @('Ready','ProbeStaged','UnlockStaged','Reviewed') -or
        $state.Boot -isnot [string] -or [string]::IsNullOrEmpty($state.Boot) -or

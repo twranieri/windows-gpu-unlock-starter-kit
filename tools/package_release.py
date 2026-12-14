@@ -9,7 +9,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 TOP=(".gitattributes", ".gitignore", "README.md", "LICENSE", "NOTICES.txt", "VALIDATION.txt",
      "CHANGELOG.md", "pinned-source.json", "Start.ps1", "RTX.ps1", "Unlock.ps1", "Start-Unlock.cmd", "Get-Source.ps1",
-     "prepare-assets.py", "benchmark-tensors.py", "compare-tensors.py", "gpu-nodes.py", "gpu-fleet.py",
+     "Start-3090.cmd", "Start-3090.ps1", "prepare-assets.py", "benchmark-tensors.py", "compare-tensors.py", "gpu-nodes.py", "gpu-fleet.py",
      "rtx30-pci.json", "rtx40-pci.json", "unlock-evidence.json", "fleet.example.json", "BUILD-REPORT.json")
 DIRS=("rtx", "experimental", "research", "docs", "tests", "tools", ".github")
 
@@ -53,10 +53,10 @@ def package(out,built):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output-directory',type=Path,required=True)
-    p.add_argument('--variant',choices=('original','guided'),default='original')
+    p.add_argument('--variant',choices=('original','guided','restored-3090'),default='original')
     a=p.parse_args()
     a.output_directory.mkdir(parents=True,exist_ok=True)
-    suffix='-guided' if a.variant=='guided' else ''
+    suffix='' if a.variant=='original' else '-'+a.variant
     package(a.output_directory/f'gpu-unlock-universal-v0.4.0{suffix}-source.zip',False)
     if (ROOT/'bin').exists():
         package(a.output_directory/f'gpu-unlock-universal-v0.4.0{suffix}-built.zip',True)

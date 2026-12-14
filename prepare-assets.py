@@ -1,9 +1,10 @@
 """Plan or locally generate pinned firmware assets. No GPU, driver or kernel install.
 
-GPL-2.0-only. This adapter invokes the unchanged pinned upstream generators.
+GPL-2.0-only. This adapter uses the pinned upstream logic with two verified package sources.
 Firmware is obtained locally and is not covered by this adapter's license.
 """
 import argparse
+from contextlib import contextmanager
 import ctypes
 import hashlib
 import json
@@ -19,10 +20,15 @@ FIRMWARE_COMMIT = "0ebdb1c6308b6a2072be5bf04513472942541956"
 WINDOWS_COMMIT = "75071aa134616c3d65ad315e0cf2810bf34b191b"
 DUAL_WINDOWS_COMMIT = "e27d200aaaee8de67a12bce4ab48eba58c0c8551"
 DUAL_MANIFEST_DIR = Path(__file__).resolve().parent / "experimental/dual-gpu"
-INPUT_SPECS = {
-    "NVIDIA-kernel-module-source-610.43.03.tar.xz": "7e118923c7a23edc36114d63273a46e3e04e9af98695a42203e7ac2dfe9fc1dc",
-    "nvidia-utils-610.43.03-1-x86_64_v3.pkg.tar.zst": "e17e7c92eeffa178b0fe1f40eb17a47095f8fc3ce4a77bf115cf5bd5a4df86e9",
-}
+SOURCE_NAME = "NVIDIA-kernel-module-source-610.43.03.tar.xz"
+SOURCE_SHA = "7e118923c7a23edc36114d63273a46e3e04e9af98695a42203e7ac2dfe9fc1dc"
+CACHY_NAME = "nvidia-utils-610.43.03-1-x86_64_v3.pkg.tar.zst"
+CACHY_SHA = "e17e7c92eeffa178b0fe1f40eb17a47095f8fc3ce4a77bf115cf5bd5a4df86e9"
+# Same archive as rtx/Build.ps1. The package differs, the required members do not.
+ARCH_NAME = "nvidia-utils-610.43.03-1-x86_64.pkg.tar.zst"
+ARCH_SHA = "c3367ff68632ac7daf6ca50ef7cbdd1cb5d09f7fe0b26125b312c73e52a34cf4"
+ARCH_URL = "https://archive.archlinux.org/packages/n/nvidia-utils/" + ARCH_NAME
+ARCH_ADAPTER_SHA = "3b0175fd819802a69795ffda95acb960447db1b8d7a847051dbb2f4f59a7b991"
 ASSET_SPECS = {
     "booter_load_ga102.bin": (61256, "056cbc064a888f80717726c54d7f64fcd68044d123870c95a74f37f4975dcaa4"),
     "v67-ga102-610.43.03.bin": (64000, "2a0aa1f86d0b6afff5214d641d87d46dc98ef06ed908ff05d0ddbad5ffb7e197"),
@@ -207,9 +213,51 @@ def output_state(output, specs=ASSET_SPECS):
     return "valid"
 
 
+def package_pin(inputs):
+    # Reject a corrupt legacy cache instead of silently switching sources.
+    old = inputs / CACHY_NAME
+    if old.exists() or old.is_symlink():
+        return CACHY_NAME, CACHY_SHA
+    return ARCH_NAME, ARCH_SHA
+
+
+@contextmanager
+def package_tools(firmware, work, package_name):
+    """Select packaging metadata without modifying either pinned checkout."""
+    upstream = firmware / "firmware"
+    if package_name == CACHY_NAME:
+        yield upstream
+        return
+    if package_name != ARCH_NAME:
+        raise ValueError("Unrecognized package")
+
+    # verify_repositories has already authenticated the original files.
+    # Keep the fetcher's HTTPS, size and hash checks and the generator's
+    # independent package, member, version, license and output checks.
+    manifest_name = "artifacts-610.43.03.json"
+    manifest = json.loads((upstream / manifest_name).read_text(encoding="utf-8"))
+    package = manifest["source_artifacts"][2]
+    if package["filename"] != CACHY_NAME or package["sha256"] != CACHY_SHA:
+        raise ValueError("Unexpected original package metadata")
+    package.update(filename=ARCH_NAME, url=ARCH_URL, sha256=ARCH_SHA, architecture="x86_64")
+    original = (upstream / "generate_v67.py").read_bytes().replace(b"\r\n", b"\n")
+    adapted = original.replace(f'PACKAGE_SHA256 = "{CACHY_SHA}"'.encode(),
+                                f'PACKAGE_SHA256 = "{ARCH_SHA}"'.encode())
+    with tempfile.TemporaryDirectory(prefix="package-tools-", dir=work) as temporary:
+        tools = Path(temporary)
+        (tools / manifest_name).write_text(json.dumps(manifest), encoding="ascii")
+        (tools / "generate_v67.py").write_bytes(adapted)
+        verify_file(tools / "generate_v67.py", ARCH_ADAPTER_SHA)
+        fetch = "fetch_artifacts.py"
+        (tools / fetch).write_bytes((upstream / fetch).read_bytes().replace(b"\r\n", b"\n"))
+        verify_file(tools / fetch, FIRMWARE_FILES["firmware/" + fetch])
+        yield tools
+
+
 def native_package_copy(package, work_dir):
     expected = digest(regular(package))
-    target = work_dir / "verified-nvidia-utils.pkg.tar.zstd"
+    target = work_dir / ("verified-arch-nvidia-utils.pkg.tar.zstd" if package.name == ARCH_NAME
+                         else "verified-nvidia-utils.pkg.tar.zstd")
     if target.exists() or target.is_symlink():
         verify_file(target, expected, package.stat().st_size)
         return target
@@ -278,10 +326,13 @@ def run(args):
     verify_repositories(firmware, windows)
     validate_work_dir(work)
     state = output_state(output)
+    inputs = work / "inputs"
+    package_name, package_sha = package_pin(inputs)
     report = {"mode": "execute" if args.execute else "plan", "output": str(output),
               "output_state": state, "download_requested": args.download,
               "firmware_commit": FIRMWARE_COMMIT, "windows_commit": git_head(windows),
-              "actions": ["verify two pinned input hashes", "run unchanged upstream generators",
+              "package": package_name, "package_sha256": package_sha,
+              "actions": ["verify two pinned input hashes", "run pinned generators",
                           "verify five assets and preserve license/notice", "publish a new complete directory"]}
     if state == "valid":
         report["status"] = "already_valid_no_op"
@@ -290,23 +341,25 @@ def run(args):
         report["status"] = "plan_only_no_processes_or_writes"
         return report
     work.mkdir(parents=True, exist_ok=True)
-    inputs = work / "inputs"
-    if args.download:
-        subprocess.run([sys.executable, "-I", str(firmware / "firmware/fetch_artifacts.py"), str(inputs)], check=True)
-    for name, sha in INPUT_SPECS.items():
-        verify_file(inputs / name, sha)
-    alias = native_package_copy(inputs / next(n for n in INPUT_SPECS if n.endswith(".zst")), work)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    staging = Path(tempfile.mkdtemp(prefix=".gpu-unlock-assets-", dir=output.parent))
-    sources = work / ("source-members-" + staging.name.removeprefix(".gpu-unlock-assets-"))
-    report["staging"] = str(staging)
-    report["source_members"] = str(sources)
+    staging = None
     try:
-        subprocess.run([sys.executable, "-I", str(firmware / "firmware/generate_v67.py"), str(alias), str(staging)], check=True)
-        extract_sources(inputs / next(n for n in INPUT_SPECS if n.endswith(".xz")), sources)
+        with package_tools(firmware, work, package_name) as tools:
+            if args.download:
+                subprocess.run([sys.executable, "-I", str(tools / "fetch_artifacts.py"), str(inputs)], check=True)
+            verify_file(inputs / SOURCE_NAME, SOURCE_SHA)
+            verify_file(inputs / package_name, package_sha)
+            alias = native_package_copy(inputs / package_name, work)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            staging = Path(tempfile.mkdtemp(prefix=".gpu-unlock-assets-", dir=output.parent))
+            subprocess.run([sys.executable, "-I", str(tools / "generate_v67.py"), str(alias), str(staging)], check=True)
+        sources = work / ("source-members-" + staging.name.removeprefix(".gpu-unlock-assets-"))
+        report["staging"] = str(staging)
+        report["source_members"] = str(sources)
+        extract_sources(inputs / SOURCE_NAME, sources)
         subprocess.run([sys.executable, "-I", str(firmware / "firmware/extract_boot_assets.py"), str(sources), str(staging)], check=True)
         shutil.copyfile(firmware / "firmware/NOTICE.md", staging / "NOTICE.md")
-        output_state(staging)
+        if output_state(staging) != "valid":
+            raise ValueError("Missing verified asset set")
         if output_state(output) not in ("absent", "empty"):
             raise ValueError("Output changed during preparation; verified staging retained")
         if output.exists():
@@ -315,6 +368,8 @@ def run(args):
         report["status"] = "generated_verified_published"
         return report
     except Exception as exc:
+        if staging is None:
+            raise
         raise ValueError(f"Preparation stopped; inputs/work and staging retained at {staging}: {exc}") from exc
 
 

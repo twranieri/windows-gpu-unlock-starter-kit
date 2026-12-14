@@ -1,10 +1,10 @@
 # Windows GPU Unlock Starter Kit
 
-A guided preparation helper for the **pinned, experimental Windows GPU UNLOCK USB workflow**. Version 0.1.2.
+This guide describes the historical single-card workflow. For the original RTX 3090 use [Start-3090.cmd](RTX3090.md) or keep `-Original3090` on both PowerShell scripts as shown below.
 
 The helper finds your tools, Windows boot partition and eligible USB, checks readiness, and resumes the existing capture/build/test pipeline. Each PC gets its own locally generated profile. It does not turn an arbitrary RTX card into a supported configuration.
 
-**Check [the exact candidate PCI IDs and exclusions](COMPATIBILITY.md) before starting.** This kit is reusable across admitted machines and is not tied to the originating RTX 3090. It does not support every RTX 30-series card. RTX 3080 `2206`, for example, is outside the pinned LOCAL workflow.
+**Check [the exact candidate PCI IDs and exclusions](COMPATIBILITY.md) before starting.** The explicit original mode accepts only a single RTX 3090. Use the [universal guide](UNIVERSAL-QUICKSTART.md) for other cards.
 
 ## What you need
 
@@ -21,8 +21,8 @@ Extract this kit to a normal local folder, then open PowerShell there. These com
 
 ```powershell
 # Preview the source downloads, then perform them.
-.\Get-Source.ps1
-.\Get-Source.ps1 -Execute
+.\Get-Source.ps1 -Original3090
+.\Get-Source.ps1 -Original3090 -Execute
 ```
 
 This obtains the exact Windows and firmware source revisions in `pinned-source.json`. Existing checkouts at another revision are left untouched. It does not run their build or unlock code.
@@ -30,7 +30,7 @@ This obtains the exact Windows and firmware source revisions in `pinned-source.j
 ## 2. Check readiness
 
 ```powershell
-.\Start.ps1 -Action Check
+.\Start.ps1 -Original3090 -Action Check
 ```
 
 Resolve the listed missing tools or settings. If Windows cannot read encryption or Secure Boot state without elevation, run this check from an administrator PowerShell. **UNKNOWN is not treated as a pass.** A passing preparation check still needs the later cold-boot capture checks.
@@ -47,13 +47,13 @@ py -3.14 .\prepare-assets.py --firmware-repo .\gpu-unlock-firmware-source --wind
 py -3.14 .\prepare-assets.py --firmware-repo .\gpu-unlock-firmware-source --windows-repo .\Windows-GPU-UNLOCK --work-dir .\asset-work --download --execute
 ```
 
-Use a local work folder, not the USB. This runs the original pinned firmware generators, verifies their inputs and all five output sizes/hashes, and retains the NVIDIA license and notice. It does not install a Linux GPU module or Windows driver. Generated firmware stays on the recipient's PC; it is not part of this ZIP.
+Use a local work folder on the PC. The [package adapter](RTX3090.md#download-compatibility) verifies the inputs and all five output sizes and hashes and retains the NVIDIA license and notice. It does not install a Linux GPU module or Windows driver. Generated firmware stays on the recipient's PC.
 
 ## 4. Prepare the diagnostic USB
 
 ```powershell
-.\Start.ps1 -Action Probe -Drive E
-.\Start.ps1 -Action Probe -Drive E -Execute
+.\Start.ps1 -Original3090 -Action Probe -Drive E
+.\Start.ps1 -Original3090 -Action Probe -Drive E -Execute
 ```
 
 The first command shows the plan. The second builds and stages the upstream **read-only diagnostic probe**. The recipient's current Windows boot-partition GUID is detected locally. Any previous USB bootloader is preserved by the upstream staging procedure.
@@ -63,8 +63,8 @@ Save your work, fully shut down, and use the motherboard's boot menu to select t
 ## 5. Build and test this PC's profile
 
 ```powershell
-.\Start.ps1 -Action Build -Drive E
-.\Start.ps1 -Action Build -Drive E -Execute
+.\Start.ps1 -Original3090 -Action Build -Drive E
+.\Start.ps1 -Original3090 -Action Build -Drive E -Execute
 ```
 
 The unchanged upstream pipeline validates the captures, generates this PC's local profile, runs its **22 required host jobs**, and builds the USB unlock package. This action stops before staging the unlock. A refusal needs review; the helper provides no override for the upstream evidence checks.
@@ -74,8 +74,8 @@ The unchanged upstream pipeline validates the captures, generates this PC's loca
 Save the stock tensor benchmark below before your first unlock boot. Read the pinned [headless USB procedure and recovery instructions](https://github.com/impacifist/Windows-GPU-UNLOCK/blob/75071aa134616c3d65ad315e0cf2810bf34b191b/docs/HEADLESS-USB.en.md), then:
 
 ```powershell
-.\Start.ps1 -Action StageUnlock -Drive E
-.\Start.ps1 -Action StageUnlock -Drive E -Execute
+.\Start.ps1 -Original3090 -Action StageUnlock -Drive E
+.\Start.ps1 -Original3090 -Action StageUnlock -Drive E -Execute
 ```
 
 This explicitly stages the locally built wrapper, child and verified assets. It does not reboot or change boot priority. After a full shutdown, select the USB and follow the headless procedure. Inspect fresh successful transaction/cleanup and Windows-handoff logs and check performance. Passing host tests alone does not establish a successful physical boot.
@@ -127,6 +127,6 @@ For reference, the originating RTX 3090 comparison at 350 W on driver 617.42 mea
 See [PyTorch's CUDA precision notes](https://docs.pytorch.org/docs/stable/notes/cuda.html) for the precision controls used by the test.
 ## Sharing and testing status
 
-Share the **starter ZIP**, not your working directory or prepared USB. Source downloads include upstream's historical files; the helper never stages its legacy `release/EFI` executable. The public ZIP contains no EFI executables, firmware, private captures, partition GUIDs or generated profiles.
+Share only the **starter ZIP**. The built universal ZIP includes the universal loaders and asset tool. Both editions exclude local firmware, private captures, partition GUIDs and generated profiles.
 
 This new helper is host-tested with mocked preparation/staging and synthetic comparison fixtures. Native Windows firmware generation was also exercised using the original verified local inputs: all five outputs matched their expected hashes. The helper has not received an additional physical boot validation. The underlying pinned pipeline was physically exercised on one RTX 3090/MSI B550 system. Other machines still require their own validation. See `VALIDATION.txt`, `NOTICES.txt` and `LICENSE`.

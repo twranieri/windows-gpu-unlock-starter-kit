@@ -18,7 +18,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 if(!$Node){$Node='local-node'}
-if($Action -ceq 'Setup') {
+if($Action -eq 'Setup') {
     $parameters=@{Node=$Node;Cargo=$Cargo;Plan=$Plan}
     if($WorkDirectory){$parameters.WorkDirectory=$WorkDirectory}
     if($Drive){$parameters.Drive=$Drive}
